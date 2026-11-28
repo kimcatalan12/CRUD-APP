@@ -40,3 +40,5 @@ export const products = [
     qty: 1,
   },
 ];
+
+export const categories = ["Electronics", "Stationery", "Furniture"];

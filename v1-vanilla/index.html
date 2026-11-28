@@ -33,9 +33,6 @@
                 </label>
                 <select class="select w-full sm:w-48 js-category-filter" aria-label="Filter by category">
                     <option value="">All categories</option>
-                    <option>Drinks</option>
-                    <option>Noodles</option>
-                    <option>Soap</option>
                 </select>
                 <button class="btn btn-ghost js-reset-button">
                     <i data-lucide="rotate-ccw" class="size-4"></i>
@@ -134,20 +131,14 @@
 
                 <fieldset class="fieldset">
                     <label class="label" for="name">Name</label>
-                    <input id="name" name="name" type="text" class="input w-full js-name-input" placeholder="Coke 1L"
-                        required>
+                    <input id="name" name="name" type="text" class="input w-full js-name-input" required>
 
                     <label class="label" for="sku">SKU</label>
-                    <input id="sku" name="sku" type="text" class="input w-full js-sku-input" placeholder="SKU-001"
-                        required>
+                    <input id="sku" name="sku" type="text" class="input w-full js-sku-input" required>
 
                     <label class="label" for="category">Category</label>
                     <select id="category" name="category" class="select w-full js-category-input" required>
-                        <option value="" disabled selected>Pick a category</option>
-                        <option>Drinks</option>
-                        <option>Noodles</option>
-                        <option>Soap</option>
-                    </select>
+                        <option value="" disabled selected>Pick a category</option>                    </select>
 
                     <label class="label" for="price">Price</label>
                     <label class="input w-full">

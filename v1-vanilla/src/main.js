@@ -1,10 +1,11 @@
 import { products } from "./storage";
 import { renderProductsTable } from "./table";
 import { renderIcons } from "./icons";
+import { renderCategoryOptions } from "./form";
 
 renderIcons();
 
-class Product {
+export class Product {
   id;
   sku;
   name;
@@ -26,6 +27,7 @@ class Product {
   }
 }
 
-const productList = products.map((productDetails) => new Product(productDetails));
+export const productList = products.map((productDetails) => new Product(productDetails));
 
+renderCategoryOptions();
 renderProductsTable(productList);
