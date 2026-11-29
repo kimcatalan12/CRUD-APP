@@ -22,8 +22,8 @@ productForm.addEventListener("submit", (event) => {
 
   const newProduct = new Product({
     id: String(Date.now()),
-    name: document.querySelector(".js-name-input").value,
-    sku: document.querySelector(".js-sku-input").value,
+    name: document.querySelector(".js-name-input").value.trim(),
+    sku: document.querySelector(".js-sku-input").value.trim(),
     category: document.querySelector(".js-category-input").value,
     price: document.querySelector(".js-price-input").value,
     qty: Number(document.querySelector(".js-qty-input").value),

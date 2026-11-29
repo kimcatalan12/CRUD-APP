@@ -120,15 +120,18 @@
     <!-- Add / Edit modal (same form for both) -->
     <dialog class="modal js-product-modal">
         <div class="modal-box max-w-md">
-            <!-- method="dialog" = the buttons close the modal without reloading the page -->
-            <form method="dialog" class="js-product-form">
-                <div class="mb-2 flex items-center justify-between">
-                    <h2 class="text-lg font-bold js-product-modal-title">Add Item</h2>
-                    <button class="btn btn-ghost btn-sm btn-circle" formnovalidate aria-label="Close">
+            <div class="mb-2 flex items-center justify-between">
+                <h2 class="text-lg font-bold js-product-modal-title">Add Item</h2>
+                <!-- own form so Enter in an input doesn't "click" this close button -->
+                <form method="dialog">
+                    <button class="btn btn-ghost btn-sm btn-circle" aria-label="Close">
                         <i data-lucide="x" class="size-4"></i>
                     </button>
-                </div>
+                </form>
+            </div>
 
+            <!-- method="dialog" = the buttons close the modal without reloading the page -->
+            <form method="dialog" class="js-product-form">
                 <fieldset class="fieldset">
                     <label class="label" for="name">Name</label>
                     <input id="name" name="name" type="text" class="input w-full js-name-input" required>
