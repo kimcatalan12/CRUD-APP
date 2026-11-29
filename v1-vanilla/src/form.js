@@ -13,6 +13,16 @@ export function renderCategoryOptions() {
   document.querySelector(".js-category-input").innerHTML += optionsHTML;
 }
 
+function renderSuccessMessage() {
+  const successToast = document.querySelector(".js-success-toast");
+
+  successToast.classList.remove("hidden");
+
+  setTimeout(() => {
+    successToast.classList.add("hidden");
+  }, 3000);
+}
+
 const productForm = document.querySelector(".js-product-form");
 
 productForm.addEventListener("submit", (event) => {
@@ -32,4 +42,5 @@ productForm.addEventListener("submit", (event) => {
   productList.push(newProduct);
   renderProductsTable(productList);
   productForm.reset();
+  renderSuccessMessage();
 });
