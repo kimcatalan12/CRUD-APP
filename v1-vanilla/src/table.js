@@ -1,8 +1,13 @@
 import { renderIcons } from "./icons";
+import { productList } from "./main";
+import { saveToStorage } from "./storage";
 
 // button modal part
 const productModal = document.querySelector(".js-product-modal");
 const deleteModal = document.querySelector(".js-delete-modal");
+
+// remembers which product the delete modal is asking about
+let productIdToDelete = "";
 
 // ? showModal() is built into <dialog>, daisyUI only styles it
 document.querySelector(".js-add-button").addEventListener("click", () => {
@@ -15,11 +20,28 @@ document.querySelectorAll(".js-edit-button").forEach((button) => {
   });
 });
 
-document.querySelectorAll(".js-delete-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    deleteModal.showModal();
-  });
+// the modal's Delete button: only here does the product really get removed
+document.querySelector(".js-confirm-delete-button").addEventListener("click", () => {
+  deleteProduct(productIdToDelete);
 });
+
+function deleteProduct(productId) {
+  let matchingIndex = -1;
+
+  productList.forEach((product, index) => {
+    if (product.id === productId) {
+      matchingIndex = index;
+    }
+  });
+
+  if (matchingIndex === -1) {
+    return;
+  }
+
+  productList.splice(matchingIndex, 1);
+  saveToStorage(productList);
+  renderProductsTable(productList);
+}
 
 // show the "No products yet" message only when the list is empty
 function renderEmptyState(products) {
@@ -42,7 +64,7 @@ export function renderProductsTable(products) {
   let productsHTML = "";
 
   products.forEach((product) => {
-    const { name, sku, category, qty } = product;
+    const { id, name, sku, category, qty } = product;
     productsHTML += `<tr class="hover:bg-base-200">
                             <td class="font-medium">${name}</td>
                             <td>${sku}</td>
@@ -51,10 +73,10 @@ export function renderProductsTable(products) {
                             <td>${qty}</td>
                             <td>
                                 <div class="flex justify-end gap-1">
-                                    <button class="btn btn-ghost btn-sm btn-square js-edit-button" data-product-id="${sku}" aria-label="Edit ${name}">
+                                    <button class="btn btn-ghost btn-sm btn-square js-edit-button" data-product-id="${id}" aria-label="Edit ${name}">
                                         <i data-lucide="pencil" class="size-4"></i>
                                     </button>
-                                    <button class="btn btn-ghost btn-sm btn-square text-error js-delete-button" data-product-id="${sku}" aria-label="Delete ${name}">
+                                    <button class="btn btn-ghost btn-sm btn-square text-error js-delete-button" data-product-id="${id}" data-product-name="${name}" aria-label="Delete ${name}">
                                         <i data-lucide="trash-2" class="size-4"></i>
                                     </button>
                                 </div>
@@ -66,4 +88,13 @@ export function renderProductsTable(products) {
 
   // the new rows have <i data-lucide> tags, so turn them into icons
   renderIcons();
+
+  // the delete buttons only exist now, so add their listeners after rendering
+  document.querySelectorAll(".js-delete-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      productIdToDelete = button.dataset.productId;
+      document.querySelector(".js-delete-name").innerHTML = button.dataset.productName;
+      deleteModal.showModal();
+    });
+  });
 }
