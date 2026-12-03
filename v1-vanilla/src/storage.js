@@ -1,4 +1,4 @@
-export const products = [
+const defaultProducts = [
   {
     id: "1",
     sku: "KB-001",
@@ -40,5 +40,17 @@ export const products = [
     qty: 1,
   },
 ];
+
+export let products;
+
+loadFromStorage();
+
+export function loadFromStorage() {
+  products = JSON.parse(localStorage.getItem("products")) || defaultProducts;
+}
+
+export function saveToStorage(productList) {
+  localStorage.setItem("products", JSON.stringify(productList));
+}
 
 export const categories = ["Electronics", "Stationery", "Furniture"];

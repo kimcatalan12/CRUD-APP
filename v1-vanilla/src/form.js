@@ -1,6 +1,6 @@
 import { Product, productList } from "./main";
 import { renderProductsTable } from "./table";
-import { categories } from "./storage";
+import { categories, saveToStorage } from "./storage";
 
 export function renderCategoryOptions() {
   let optionsHTML = "";
@@ -40,6 +40,7 @@ productForm.addEventListener("submit", (event) => {
   });
 
   productList.push(newProduct);
+  saveToStorage(productList);
   renderProductsTable(productList);
   productForm.reset();
   renderSuccessMessage();
