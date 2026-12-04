@@ -30,6 +30,11 @@ function renderSuccessMessage() {
   }, 3000);
 }
 
+// ? close() is the opposite of showModal(): it closes the <dialog>
+document.querySelector(".js-cancel-button").addEventListener("click", () => {
+  productModal.close();
+});
+
 // ? showModal() is built into <dialog>, daisyUI only styles it
 document.querySelector(".js-add-button").addEventListener("click", () => {
   productIdToEdit = "";
