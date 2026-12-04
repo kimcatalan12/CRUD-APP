@@ -1,24 +1,13 @@
 import { renderIcons } from "./icons";
 import { productList } from "./main";
 import { saveToStorage } from "./storage";
+import { openEditForm } from "./form";
 
 // button modal part
-const productModal = document.querySelector(".js-product-modal");
 const deleteModal = document.querySelector(".js-delete-modal");
 
 // remembers which product the delete modal is asking about
 let productIdToDelete = "";
-
-// ? showModal() is built into <dialog>, daisyUI only styles it
-document.querySelector(".js-add-button").addEventListener("click", () => {
-  productModal.showModal();
-});
-
-document.querySelectorAll(".js-edit-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    productModal.showModal();
-  });
-});
 
 // the modal's Delete button: only here does the product really get removed
 document.querySelector(".js-confirm-delete-button").addEventListener("click", () => {
@@ -89,7 +78,13 @@ export function renderProductsTable(products) {
   // the new rows have <i data-lucide> tags, so turn them into icons
   renderIcons();
 
-  // the delete buttons only exist now, so add their listeners after rendering
+  // the edit and delete buttons only exist now, so add their listeners after rendering
+  document.querySelectorAll(".js-edit-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      openEditForm(button.dataset.productId);
+    });
+  });
+
   document.querySelectorAll(".js-delete-button").forEach((button) => {
     button.addEventListener("click", () => {
       productIdToDelete = button.dataset.productId;
