@@ -29,7 +29,29 @@ function deleteProduct(productId) {
 
   productList.splice(matchingIndex, 1);
   saveToStorage(productList);
-  renderProductsTable(productList);
+  renderFilteredTable();
+}
+
+// search part
+const searchInput = document.querySelector(".js-search-input");
+
+// "input" runs on every letter typed or deleted (and when the x clears the box)
+searchInput.addEventListener("input", () => {
+  renderFilteredTable();
+});
+
+// shows only the products whose name or number has the search text
+export function renderFilteredTable() {
+  const searchText = searchInput.value.trim().toLowerCase();
+
+  const filteredProducts = productList.filter((product) => {
+    const name = product.name.toLowerCase();
+    const sku = product.sku.toLowerCase();
+
+    return name.includes(searchText) || sku.includes(searchText);
+  });
+
+  renderProductsTable(filteredProducts);
 }
 
 // show the "No products yet" message only when the list is empty

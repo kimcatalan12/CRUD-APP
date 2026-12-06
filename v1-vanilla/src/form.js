@@ -1,5 +1,5 @@
 import { Product, productList } from "./main";
-import { renderProductsTable } from "./table";
+import { renderFilteredTable } from "./table";
 import { categories, saveToStorage } from "./storage";
 
 const productModal = document.querySelector(".js-product-modal");
@@ -96,7 +96,7 @@ productForm.addEventListener("submit", (event) => {
   }
 
   saveToStorage(productList);
-  renderProductsTable(productList);
+  renderFilteredTable();
   productForm.reset();
   productIdToEdit = "";
   renderSuccessMessage();
