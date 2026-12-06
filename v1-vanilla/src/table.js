@@ -46,6 +46,13 @@ categoryFilter.addEventListener("change", () => {
   renderFilteredTable();
 });
 
+// Reset button: empty the search, go back to "All categories", show every product
+document.querySelector(".js-reset-button").addEventListener("click", () => {
+  searchInput.value = "";
+  categoryFilter.value = "";
+  renderFilteredTable();
+});
+
 // shows only the products that match the search text AND the picked category
 export function renderFilteredTable() {
   const searchText = searchInput.value.trim().toLowerCase();
