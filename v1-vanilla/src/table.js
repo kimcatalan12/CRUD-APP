@@ -32,23 +32,34 @@ function deleteProduct(productId) {
   renderFilteredTable();
 }
 
-// search part
+// search + category filter part
 const searchInput = document.querySelector(".js-search-input");
+const categoryFilter = document.querySelector(".js-category-filter");
 
 // "input" runs on every letter typed or deleted (and when the x clears the box)
 searchInput.addEventListener("input", () => {
   renderFilteredTable();
 });
 
-// shows only the products whose name or number has the search text
+// "change" runs when a different option is picked in the dropdown
+categoryFilter.addEventListener("change", () => {
+  renderFilteredTable();
+});
+
+// shows only the products that match the search text AND the picked category
 export function renderFilteredTable() {
   const searchText = searchInput.value.trim().toLowerCase();
+  // "" = "All categories"
+  const pickedCategory = categoryFilter.value;
 
   const filteredProducts = productList.filter((product) => {
     const name = product.name.toLowerCase();
     const sku = product.sku.toLowerCase();
 
-    return name.includes(searchText) || sku.includes(searchText);
+    const matchesSearch = name.includes(searchText) || sku.includes(searchText);
+    const matchesCategory = pickedCategory === "" || product.category === pickedCategory;
+
+    return matchesSearch && matchesCategory;
   });
 
   renderProductsTable(filteredProducts);
