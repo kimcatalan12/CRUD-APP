@@ -89,10 +89,21 @@ export function renderFilteredTable() {
 // sort part
 // "" = not sorted yet, otherwise "name", "sku", "price" or "qty"
 let sortBy = "";
+// "asc" = A → Z / small → big, "desc" = Z → A / big → small
+let sortDirection = "asc";
 
 document.querySelectorAll(".js-sort-button").forEach((button) => {
   button.addEventListener("click", () => {
-    sortBy = button.dataset.sortBy;
+    const clickedSortBy = button.dataset.sortBy;
+
+    // same header again: flip the direction, a new header: always start ascending
+    if (clickedSortBy === sortBy && sortDirection === "asc") {
+      sortDirection = "desc";
+    } else {
+      sortDirection = "asc";
+    }
+
+    sortBy = clickedSortBy;
     renderSortIcon(button);
     renderFilteredTable();
   });
@@ -104,8 +115,10 @@ function renderSortIcon(clickedButton) {
     sortIcon.innerHTML = "";
   });
 
+  const arrowName = sortDirection === "asc" ? "arrow-up" : "arrow-down";
+
   // renderProductsTable() calls renderIcons(), which turns this <i> into the arrow
-  clickedButton.querySelector(".js-sort-icon").innerHTML = `<i data-lucide="arrow-up" class="size-3.5"></i>`;
+  clickedButton.querySelector(".js-sort-icon").innerHTML = `<i data-lucide="${arrowName}" class="size-3.5"></i>`;
 }
 
 // text is compared in small letters, so "apple" and "Banana" still go A → Z
@@ -119,7 +132,6 @@ function getSortValue(product) {
   return value;
 }
 
-// ascending: A → Z for text, small → big for numbers
 // sort() changes the array it's called on: here that's the filtered copy, not productList
 function sortProducts(products) {
   if (sortBy === "") {
@@ -129,7 +141,21 @@ function sortProducts(products) {
   products.sort((productA, productB) => {
     const valueA = getSortValue(productA);
     const valueB = getSortValue(productB);
+    
+    console.table(valueA);
 
+    // descending = the same check, just swap who goes first
+    if (sortDirection === "desc") {
+      if (valueA > valueB) {
+        return -1; // productA goes first
+      }
+      if (valueA < valueB) {
+        return 1; // productB goes first
+      }
+      return 0;
+    }
+
+    // ascending
     if (valueA < valueB) {
       return -1; // productA goes first
     }
