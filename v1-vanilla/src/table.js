@@ -32,9 +32,13 @@ function deleteProduct(productId) {
   renderFilteredTable();
 }
 
-// search + category filter part
+// search + category + low-stock filter part
 const searchInput = document.querySelector(".js-search-input");
 const categoryFilter = document.querySelector(".js-category-filter");
+const lowStockFilter = document.querySelector(".js-low-stock-filter");
+
+// a product with this qty or less counts as low stock
+const lowStockLimit = 5;
 
 // "input" runs on every letter typed or deleted (and when the x clears the box)
 searchInput.addEventListener("input", () => {
@@ -46,18 +50,26 @@ categoryFilter.addEventListener("change", () => {
   renderFilteredTable();
 });
 
-// Reset button: empty the search, go back to "All categories", show every product
-document.querySelector(".js-reset-button").addEventListener("click", () => {
-  searchInput.value = "";
-  categoryFilter.value = "";
+// a checkbox also fires "change" when it's switched on or off
+lowStockFilter.addEventListener("change", () => {
   renderFilteredTable();
 });
 
-// shows only the products that match the search text AND the picked category
+// Reset button: empty the search, go back to "All categories", switch off low stock
+document.querySelector(".js-reset-button").addEventListener("click", () => {
+  searchInput.value = "";
+  categoryFilter.value = "";
+  lowStockFilter.checked = false;
+  renderFilteredTable();
+});
+
+// shows only the products that match the search text AND the picked category AND low stock (if on)
 export function renderFilteredTable() {
   const searchText = searchInput.value.trim().toLowerCase();
   // "" = "All categories"
   const pickedCategory = categoryFilter.value;
+  // .checked = true when the toggle is on
+  const showLowStockOnly = lowStockFilter.checked;
 
   const filteredProducts = productList.filter((product) => {
     const name = product.name.toLowerCase();
@@ -65,8 +77,9 @@ export function renderFilteredTable() {
 
     const matchesSearch = name.includes(searchText) || sku.includes(searchText);
     const matchesCategory = pickedCategory === "" || product.category === pickedCategory;
+    const matchesLowStock = !showLowStockOnly || product.qty <= lowStockLimit;
 
-    return matchesSearch && matchesCategory;
+    return matchesSearch && matchesCategory && matchesLowStock;
   });
 
   renderProductsTable(filteredProducts);
