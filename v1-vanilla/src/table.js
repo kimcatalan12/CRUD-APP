@@ -82,7 +82,62 @@ export function renderFilteredTable() {
     return matchesSearch && matchesCategory && matchesLowStock;
   });
 
+  sortProducts(filteredProducts);
   renderProductsTable(filteredProducts);
+}
+
+// sort part
+// "" = not sorted yet, otherwise "name", "sku", "price" or "qty"
+let sortBy = "";
+
+document.querySelectorAll(".js-sort-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    sortBy = button.dataset.sortBy;
+    renderSortIcon(button);
+    renderFilteredTable();
+  });
+});
+
+// puts the arrow only on the clicked header, removes it from the others
+function renderSortIcon(clickedButton) {
+  document.querySelectorAll(".js-sort-icon").forEach((sortIcon) => {
+    sortIcon.innerHTML = "";
+  });
+
+  // renderProductsTable() calls renderIcons(), which turns this <i> into the arrow
+  clickedButton.querySelector(".js-sort-icon").innerHTML = `<i data-lucide="arrow-up" class="size-3.5"></i>`;
+}
+
+// text is compared in small letters, so "apple" and "Banana" still go A → Z
+function getSortValue(product) {
+  const value = product[sortBy];
+
+  if (sortBy === "name" || sortBy === "sku") {
+    return value.toLowerCase();
+  }
+
+  return value;
+}
+
+// ascending: A → Z for text, small → big for numbers
+// sort() changes the array it's called on: here that's the filtered copy, not productList
+function sortProducts(products) {
+  if (sortBy === "") {
+    return;
+  }
+
+  products.sort((productA, productB) => {
+    const valueA = getSortValue(productA);
+    const valueB = getSortValue(productB);
+
+    if (valueA < valueB) {
+      return -1; // productA goes first
+    }
+    if (valueA > valueB) {
+      return 1; // productB goes first
+    }
+    return 0; // same value: keep their order
+  });
 }
 
 // show the "No products yet" message only when the list is empty
