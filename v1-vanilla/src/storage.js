@@ -171,6 +171,28 @@ const defaultProducts = [
 
 export let products;
 
+// ! TEST ONLY: makes 100 fake products to test pagination with many pages
+// * to use: uncomment the block below, then refresh the page
+// * to stop: comment it again, then run localStorage.removeItem("products") in the console and refresh
+// ? it runs on every refresh, so your saved products are replaced with new random ones each time
+/*
+const testCategories = ["Electronics", "Stationery", "Furniture"];
+const testProducts = [];
+
+for (let i = 1; i <= 100; i++) {
+  testProducts.push({
+    id: String(i),
+    sku: `TS-${i}`,
+    name: `Test Product ${i}`,
+    category: testCategories[i % 3],
+    price: Math.round(Math.random() * 5000),
+    qty: Math.round(Math.random() * 50),
+  });
+}
+
+saveToStorage(testProducts);
+*/
+
 loadFromStorage();
 
 export function loadFromStorage() {

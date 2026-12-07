@@ -41,19 +41,28 @@ const rowsSelect = document.querySelector(".js-rows-select");
 // a product with this qty or less counts as low stock
 const lowStockLimit = 5;
 
+// which page of the table is showing, starts at 1
+let currentPage = 1;
+
+// a new search / filter / sort / rows choice changes the whole list, so start again on page 1
+function renderFirstPage() {
+  currentPage = 1;
+  renderFilteredTable();
+}
+
 // "input" runs on every letter typed or deleted (and when the x clears the box)
 searchInput.addEventListener("input", () => {
-  renderFilteredTable();
+  renderFirstPage();
 });
 
 // "change" runs when a different option is picked in the dropdown
 categoryFilter.addEventListener("change", () => {
-  renderFilteredTable();
+  renderFirstPage();
 });
 
 // a checkbox also fires "change" when it's switched on or off
 lowStockFilter.addEventListener("change", () => {
-  renderFilteredTable();
+  renderFirstPage();
 });
 
 // Reset button: empty the search, go back to "All categories", switch off low stock
@@ -61,7 +70,7 @@ document.querySelector(".js-reset-button").addEventListener("click", () => {
   searchInput.value = "";
   categoryFilter.value = "";
   lowStockFilter.checked = false;
-  renderFilteredTable();
+  renderFirstPage();
 });
 
 // shows only the products that match the search text AND the picked category AND low stock (if on)
@@ -85,18 +94,102 @@ export function renderFilteredTable() {
 
   sortProducts(filteredProducts);
 
-  // only show the first 5 / 10 / 20 products
-  // slice() copies part of the array: from index 0 up to (not including) rowsPerPage
   const rowsPerPage = Number(rowsSelect.value);
-  const pageProducts = filteredProducts.slice(0, rowsPerPage);
 
+  // Math.ceil rounds UP: 21 products / 5 rows = 4.2 → 5 pages
+  // Math.max(1, ...) = at least 1 page, even when no products match
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / rowsPerPage));
+
+  // after a delete the last page can disappear, so move back to the new last page
+  if (currentPage > totalPages) {
+    currentPage = totalPages;
+  }
+
+  // page 1 = index 0 to 4, page 2 = index 5 to 9, ... (with 5 rows per page)
+  // slice() copies part of the array: from start up to (not including) end
+  const start = (currentPage - 1) * rowsPerPage;
+  const end = start + rowsPerPage;
+  const pageProducts = filteredProducts.slice(start, end);
+
+  // before renderProductsTable(), because that one calls renderIcons() for the Prev / Next arrows too
+  renderPagination(totalPages);
   renderProductsTable(pageProducts);
 }
 
 // rows per page part
 rowsSelect.addEventListener("change", () => {
-  renderFilteredTable();
+  renderFirstPage();
 });
+
+// pagination part
+const pagination = document.querySelector(".js-pagination");
+
+// which page buttons to show, "..." = the pages that are skipped
+// always 7 spots or fewer, so the row never gets too long
+// ex: 20 pages → [1, 2, 3, 4, 5, "...", 20] or [1, "...", 10, "...", 20]
+function getPageNumbers(totalPages) {
+  // 7 pages or fewer all fit, so show every number
+  if (totalPages <= 7) {
+    const pageNumbers = [];
+
+    for (let page = 1; page <= totalPages; page++) {
+      pageNumbers.push(page);
+    }
+
+    return pageNumbers;
+  }
+
+  // near the start: 1 2 3 4 5 ... 20
+  if (currentPage <= 4) {
+    return [1, 2, 3, 4, 5, "...", totalPages];
+  }
+
+  // near the end: 1 ... 16 17 18 19 20
+  if (currentPage >= totalPages - 3) {
+    return [1, "...", totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+  }
+
+  // in the middle: 1 ... 10 ... 20 (only the current page)
+  return [1, "...", currentPage, "...", totalPages];
+}
+
+function renderPagination(totalPages) {
+  // disabled buttons can't be clicked, so Prev can't go below page 1 and Next can't go past the last page
+  const prevDisabled = currentPage === 1 ? "disabled" : "";
+  const nextDisabled = currentPage === totalPages ? "disabled" : "";
+
+  let paginationHTML = `<button class="btn btn-sm join-item js-page-button" data-page="${currentPage - 1}" ${prevDisabled}>
+                          <i data-lucide="chevron-left" class="size-4"></i>
+                          Prev
+                        </button>`;
+
+  getPageNumbers(totalPages).forEach((page) => {
+    // "..." is only a gap: disabled and no js-page-button class, so it can't be clicked
+    if (page === "...") {
+      paginationHTML += `<button class="btn btn-sm join-item" disabled>...</button>`;
+      return;
+    }
+
+    const activeClass = page === currentPage ? "btn-active" : "";
+
+    paginationHTML += `<button class="btn btn-sm join-item ${activeClass} js-page-button" data-page="${page}">${page}</button>`;
+  });
+
+  paginationHTML += `<button class="btn btn-sm join-item js-page-button" data-page="${currentPage + 1}" ${nextDisabled}>
+                       Next
+                       <i data-lucide="chevron-right" class="size-4"></i>
+                     </button>`;
+
+  pagination.innerHTML = paginationHTML;
+
+  // the buttons only exist now, so add their listeners after rendering (same as edit / delete)
+  document.querySelectorAll(".js-page-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      currentPage = Number(button.dataset.page);
+      renderFilteredTable();
+    });
+  });
+}
 
 // sort part
 // "" = not sorted yet, otherwise "name", "sku", "price" or "qty"
@@ -117,7 +210,7 @@ document.querySelectorAll(".js-sort-button").forEach((button) => {
 
     sortBy = clickedSortBy;
     renderSortIcon(button);
-    renderFilteredTable();
+    renderFirstPage();
   });
 });
 
