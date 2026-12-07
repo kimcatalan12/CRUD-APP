@@ -1,5 +1,5 @@
 import { products } from "./storage";
-import { renderProductsTable } from "./table";
+import { renderFilteredTable } from "./table";
 import { renderIcons } from "./icons";
 import { renderCategoryOptions } from "./form";
 
@@ -30,4 +30,5 @@ export class Product {
 export const productList = products.map((productDetails) => new Product(productDetails));
 
 renderCategoryOptions();
-renderProductsTable(productList);
+// goes through the filters, sort and rows per page, not just the raw list
+renderFilteredTable();

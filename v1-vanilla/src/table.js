@@ -36,6 +36,7 @@ function deleteProduct(productId) {
 const searchInput = document.querySelector(".js-search-input");
 const categoryFilter = document.querySelector(".js-category-filter");
 const lowStockFilter = document.querySelector(".js-low-stock-filter");
+const rowsSelect = document.querySelector(".js-rows-select");
 
 // a product with this qty or less counts as low stock
 const lowStockLimit = 5;
@@ -83,8 +84,19 @@ export function renderFilteredTable() {
   });
 
   sortProducts(filteredProducts);
-  renderProductsTable(filteredProducts);
+
+  // only show the first 5 / 10 / 20 products
+  // slice() copies part of the array: from index 0 up to (not including) rowsPerPage
+  const rowsPerPage = Number(rowsSelect.value);
+  const pageProducts = filteredProducts.slice(0, rowsPerPage);
+
+  renderProductsTable(pageProducts);
 }
+
+// rows per page part
+rowsSelect.addEventListener("change", () => {
+  renderFilteredTable();
+});
 
 // sort part
 // "" = not sorted yet, otherwise "name", "sku", "price" or "qty"
