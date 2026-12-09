@@ -19,10 +19,14 @@
                     <i data-lucide="package" class="size-6 text-primary"></i>
                     Product Manager
                 </h1>
-                <button class="btn btn-primary js-add-button">
-                    <i data-lucide="plus" class="size-4"></i>
-                    Add Item
-                </button>
+                <div class="flex items-center gap-2">
+                    <!-- icon and aria-label are filled by renderTheme() in theme.js -->
+                    <button class="btn btn-ghost btn-square js-theme-button"></button>
+                    <button class="btn btn-primary js-add-button">
+                        <i data-lucide="plus" class="size-4"></i>
+                        Add Item
+                    </button>
+                </div>
             </header>
 
             <!-- Toolbar: search, category filter, low stock, reset -->
