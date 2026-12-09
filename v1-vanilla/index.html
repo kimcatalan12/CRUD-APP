@@ -22,6 +22,11 @@
                 <div class="flex items-center gap-2">
                     <!-- icon and aria-label are filled by renderTheme() in theme.js -->
                     <button class="btn btn-ghost btn-square js-theme-button"></button>
+                    <!-- on phones only the icon shows, to save space -->
+                    <button class="btn btn-ghost js-export-button" aria-label="Export to CSV">
+                        <i data-lucide="download" class="size-4"></i>
+                        <span class="hidden sm:inline">Export CSV</span>
+                    </button>
                     <button class="btn btn-primary js-add-button">
                         <i data-lucide="plus" class="size-4"></i>
                         Add Item

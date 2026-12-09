@@ -4,6 +4,7 @@ import { products } from "./storage";
 import { renderFilteredTable } from "./table";
 import { renderIcons } from "./icons";
 import { renderCategoryOptions } from "./form";
+import "./export";
 
 renderIcons();
 

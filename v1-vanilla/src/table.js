@@ -73,8 +73,9 @@ document.querySelector(".js-reset-button").addEventListener("click", () => {
   renderFirstPage();
 });
 
-// shows only the products that match the search text AND the picked category AND low stock (if on)
-export function renderFilteredTable() {
+// the products that match the search text AND the picked category AND low stock (if on), sorted
+// all pages, not just the one on screen (the CSV export uses this too)
+export function getFilteredProducts() {
   const searchText = searchInput.value.trim().toLowerCase();
   // "" = "All categories"
   const pickedCategory = categoryFilter.value;
@@ -94,6 +95,12 @@ export function renderFilteredTable() {
 
   sortProducts(filteredProducts);
 
+  return filteredProducts;
+}
+
+// shows one page of the filtered + sorted products
+export function renderFilteredTable() {
+  const filteredProducts = getFilteredProducts();
   const rowsPerPage = Number(rowsSelect.value);
 
   // Math.ceil rounds UP: 21 products / 5 rows = 4.2 → 5 pages

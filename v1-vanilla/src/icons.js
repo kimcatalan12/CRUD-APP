@@ -15,6 +15,7 @@ import {
   CircleCheck,
   Sun,
   Moon,
+  Download,
 } from "lucide";
 
 // ? turns every <i data-lucide="..."> on the page into an <svg> icon
@@ -37,6 +38,7 @@ export function renderIcons() {
       CircleCheck,
       Sun,
       Moon,
+      Download,
     },
   });
 }
