@@ -25,28 +25,33 @@
                 </button>
             </header>
 
-            <!-- Toolbar: search, category filter, reset -->
-            <div class="flex flex-col gap-3 border-b border-base-300 p-4 sm:flex-row">
-                <label class="input w-full sm:flex-1">
+            <!-- Toolbar: search, category filter, low stock, reset -->
+            <!-- stacked on phones and small tablets, one row from md (768px) up: 4 controls don't fit in one row at sm -->
+            <div class="flex flex-col gap-3 border-b border-base-300 p-4 md:flex-row">
+                <label class="input w-full md:flex-1">
                     <i data-lucide="search" class="size-4 opacity-50"></i>
                     <input type="search" class="js-search-input" placeholder="Search name or number...">
                 </label>
-                <select class="select w-full sm:w-48 js-category-filter" aria-label="Filter by category">
+                <select class="select w-full md:w-48 js-category-filter" aria-label="Filter by category">
                     <option value="">All categories</option>
                 </select>
-                <label class="label cursor-pointer gap-2 whitespace-nowrap">
-                    <input type="checkbox" class="toggle toggle-sm toggle-warning js-low-stock-filter">
-                    Low stock
-                </label>
-                <button class="btn btn-ghost js-reset-button">
-                    <i data-lucide="rotate-ccw" class="size-4"></i>
-                    Reset
-                </button>
+                <!-- Low stock + Reset share one row: on phones toggle left / Reset right, from md up they sit next to the dropdown -->
+                <div class="flex items-center justify-between gap-3">
+                    <label class="label cursor-pointer gap-2 whitespace-nowrap">
+                        <input type="checkbox" class="toggle toggle-sm toggle-warning js-low-stock-filter">
+                        Low stock
+                    </label>
+                    <button class="btn btn-ghost js-reset-button">
+                        <i data-lucide="rotate-ccw" class="size-4"></i>
+                        Reset
+                    </button>
+                </div>
             </div>
 
             <!-- Table (scrolls sideways on mobile) -->
+            <!-- whitespace-nowrap = cells stay on one line, so on a small screen the table gets wider and scrolls instead of squishing -->
             <div class="overflow-x-auto">
-                <table class="table">
+                <table class="table whitespace-nowrap">
                     <thead>
                         <tr>
                             <th>
@@ -95,17 +100,21 @@
             <!-- Footer: rows per page, showing text, pagination -->
             <footer
                 class="flex flex-col items-center justify-between gap-3 border-t border-base-300 p-4 text-sm sm:flex-row">
-                <label class="flex items-center gap-2">
-                    Rows:
-                    <select class="select select-sm w-20 js-rows-select">
-                        <option>5</option>
-                        <option selected>10</option>
-                        <option>20</option>
-                    </select>
-                </label>
+                <!-- Rows + Showing share one row on phones: Rows left / Showing right -->
+                <!-- sm:contents = from sm up this div "disappears", so Rows, Showing and the page buttons spread out like before -->
+                <div class="flex w-full items-center justify-between gap-3 sm:contents">
+                    <label class="flex items-center gap-2">
+                        Rows:
+                        <select class="select select-sm w-20 js-rows-select">
+                            <option>5</option>
+                            <option selected>10</option>
+                            <option>20</option>
+                        </select>
+                    </label>
 
-                <!-- filled by renderShowingText() in table.js -->
-                <p class="opacity-70 js-showing-text"></p>
+                    <!-- filled by renderShowingText() in table.js -->
+                    <p class="opacity-70 js-showing-text"></p>
+                </div>
 
                 <!-- Prev / page numbers / Next are made by renderPagination() in table.js -->
                 <div class="join js-pagination"></div>

@@ -176,9 +176,11 @@ function renderPagination(totalPages) {
   const prevDisabled = currentPage === 1 ? "disabled" : "";
   const nextDisabled = currentPage === totalPages ? "disabled" : "";
 
-  let paginationHTML = `<button class="btn btn-sm join-item js-page-button" data-page="${currentPage - 1}" ${prevDisabled}>
+  // on phones only the arrow shows (hidden sm:inline), so the whole row fits on a small screen
+  // aria-label = what a screen reader says, since the word "Prev" is hidden there
+  let paginationHTML = `<button class="btn btn-sm join-item js-page-button" data-page="${currentPage - 1}" aria-label="Previous page" ${prevDisabled}>
                           <i data-lucide="chevron-left" class="size-4"></i>
-                          Prev
+                          <span class="hidden sm:inline">Prev</span>
                         </button>`;
 
   getPageNumbers(totalPages).forEach((page) => {
@@ -193,8 +195,8 @@ function renderPagination(totalPages) {
     paginationHTML += `<button class="btn btn-sm join-item ${activeClass} js-page-button" data-page="${page}">${page}</button>`;
   });
 
-  paginationHTML += `<button class="btn btn-sm join-item js-page-button" data-page="${currentPage + 1}" ${nextDisabled}>
-                       Next
+  paginationHTML += `<button class="btn btn-sm join-item js-page-button" data-page="${currentPage + 1}" aria-label="Next page" ${nextDisabled}>
+                       <span class="hidden sm:inline">Next</span>
                        <i data-lucide="chevron-right" class="size-4"></i>
                      </button>`;
 
