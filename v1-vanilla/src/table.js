@@ -114,6 +114,24 @@ export function renderFilteredTable() {
   // before renderProductsTable(), because that one calls renderIcons() for the Prev / Next arrows too
   renderPagination(totalPages);
   renderProductsTable(pageProducts);
+  renderShowingText(start, pageProducts.length, filteredProducts.length);
+}
+
+// "Showing 11–20 of 57": which rows are on this page, out of all the products that match
+function renderShowingText(start, pageCount, totalCount) {
+  const showingText = document.querySelector(".js-showing-text");
+
+  if (totalCount === 0) {
+    showingText.innerHTML = "Showing 0 of 0";
+    return;
+  }
+
+  // start is an index (counts from 0), people count rows from 1
+  const firstRow = start + 1;
+  // the last page can have fewer rows, so use how many are really on this page
+  const lastRow = start + pageCount;
+
+  showingText.innerHTML = `Showing ${firstRow}–${lastRow} of ${totalCount}`;
 }
 
 // rows per page part
