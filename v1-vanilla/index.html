@@ -57,12 +57,26 @@
                 </div>
             </div>
 
+            <!-- Bulk delete bar: hidden until at least one row is checked, shown by renderBulkDeleteBar() in table.js -->
+            <div class="hidden items-center justify-between gap-3 border-b border-base-300 bg-base-200 px-4 py-2 js-bulk-delete-bar">
+                <p class="text-sm font-medium js-selected-count">0 selected</p>
+                <button class="btn btn-error btn-sm js-bulk-delete-button">
+                    <i data-lucide="trash-2" class="size-4"></i>
+                    Delete selected
+                </button>
+            </div>
+
             <!-- Table (scrolls sideways on mobile) -->
             <!-- whitespace-nowrap = cells stay on one line, so on a small screen the table gets wider and scrolls instead of squishing -->
             <div class="overflow-x-auto">
                 <table class="table whitespace-nowrap">
                     <thead>
                         <tr>
+                            <!-- ticks / unticks every row on this page -->
+                            <th>
+                                <input type="checkbox" class="checkbox checkbox-sm js-select-all-checkbox"
+                                    aria-label="Select all products on this page">
+                            </th>
                             <th>
                                 <button class="flex cursor-pointer items-center gap-1 js-sort-button"
                                     data-sort-by="name">
@@ -191,10 +205,11 @@
         </form>
     </dialog>
 
-    <!-- Delete modal -->
+    <!-- Delete modal: same one for one product and for the checked ones -->
     <dialog class="modal js-delete-modal">
         <div class="modal-box max-w-sm">
-            <h2 class="text-lg font-bold">Delete "<span class="js-delete-name">Coke 1L</span>"?</h2>
+            <!-- filled by JS: "Keyboard" (with quotes) or 3 products -->
+            <h2 class="text-lg font-bold">Delete <span class="js-delete-name"></span>?</h2>
             <p class="py-2 opacity-70">This cannot be undone.</p>
             <form method="dialog" class="modal-action">
                 <button class="btn">Cancel</button>

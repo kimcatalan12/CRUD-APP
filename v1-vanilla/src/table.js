@@ -6,15 +6,25 @@ import { openEditForm } from "./form";
 // button modal part
 const deleteModal = document.querySelector(".js-delete-modal");
 
-// remembers which product the delete modal is asking about
-let productIdToDelete = "";
+// remembers which products the delete modal is asking about
+// one id (trash button on a row) or many ids (Delete selected)
+let productIdsToDelete = [];
 
-// the modal's Delete button: only here does the product really get removed
+// the modal's Delete button: only here do the products really get removed
 document.querySelector(".js-confirm-delete-button").addEventListener("click", () => {
-  deleteProduct(productIdToDelete);
+  deleteProducts(productIdsToDelete);
 });
 
-function deleteProduct(productId) {
+// fills the modal title, then opens it
+// ex: Delete "Keyboard"?  or  Delete 3 products?
+function openDeleteModal(productIds, deleteName) {
+  productIdsToDelete = productIds;
+  document.querySelector(".js-delete-name").innerHTML = deleteName;
+  deleteModal.showModal();
+}
+
+// only takes the product out of productList, no save / render here
+function removeProduct(productId) {
   let matchingIndex = -1;
 
   productList.forEach((product, index) => {
@@ -28,8 +38,82 @@ function deleteProduct(productId) {
   }
 
   productList.splice(matchingIndex, 1);
+}
+
+function deleteProducts(productIds) {
+  productIds.forEach((productId) => {
+    removeProduct(productId);
+  });
+
+  // save and re-render only once, after all of them are removed
   saveToStorage(productList);
   renderFilteredTable();
+}
+
+// bulk delete part
+const selectAllCheckbox = document.querySelector(".js-select-all-checkbox");
+const bulkDeleteBar = document.querySelector(".js-bulk-delete-bar");
+
+// ids of the checked rows (only the page you're looking at)
+let selectedProductIds = [];
+
+// header checkbox: tick or untick every row on this page
+selectAllCheckbox.addEventListener("change", () => {
+  document.querySelectorAll(".js-row-checkbox").forEach((rowCheckbox) => {
+    rowCheckbox.checked = selectAllCheckbox.checked;
+  });
+
+  updateSelectedProducts();
+});
+
+document.querySelector(".js-bulk-delete-button").addEventListener("click", () => {
+  const selectedCount = selectedProductIds.length;
+  // "1 product" / "3 products"
+  const productWord = selectedCount === 1 ? "product" : "products";
+
+  openDeleteModal(selectedProductIds, `${selectedCount} ${productWord}`);
+});
+
+// reads which row checkboxes are ticked, then updates the bar and the header checkbox
+function updateSelectedProducts() {
+  const rowCheckboxes = document.querySelectorAll(".js-row-checkbox");
+
+  selectedProductIds = [];
+
+  rowCheckboxes.forEach((rowCheckbox) => {
+    if (rowCheckbox.checked) {
+      selectedProductIds.push(rowCheckbox.dataset.productId);
+    }
+  });
+
+  renderSelectAllCheckbox(rowCheckboxes.length);
+  renderBulkDeleteBar();
+}
+
+// header checkbox: ticked when every row is, a dash (–) when only some are
+function renderSelectAllCheckbox(rowCount) {
+  const selectedCount = selectedProductIds.length;
+
+  selectAllCheckbox.checked = rowCount > 0 && selectedCount === rowCount;
+  // indeterminate = the "dash" look, only JS can set it (there is no HTML attribute for it)
+  selectAllCheckbox.indeterminate = selectedCount > 0 && selectedCount < rowCount;
+  // nothing to select on an empty table
+  selectAllCheckbox.disabled = rowCount === 0;
+}
+
+// the "3 selected / Delete selected" bar, only shown when at least 1 row is checked
+function renderBulkDeleteBar() {
+  const selectedCount = selectedProductIds.length;
+
+  document.querySelector(".js-selected-count").innerHTML = `${selectedCount} selected`;
+
+  if (selectedCount === 0) {
+    bulkDeleteBar.classList.add("hidden");
+    bulkDeleteBar.classList.remove("flex");
+  } else {
+    bulkDeleteBar.classList.remove("hidden");
+    bulkDeleteBar.classList.add("flex");
+  }
 }
 
 // search + category + low-stock filter part
@@ -321,6 +405,9 @@ export function renderProductsTable(products) {
   products.forEach((product) => {
     const { id, name, sku, category, qty } = product;
     productsHTML += `<tr class="hover:bg-base-200">
+                            <td>
+                                <input type="checkbox" class="checkbox checkbox-sm js-row-checkbox" data-product-id="${id}" aria-label="Select ${name}">
+                            </td>
                             <td class="font-medium">${name}</td>
                             <td>${sku}</td>
                             <td><span class="badge badge-soft badge-primary">${category}</span></td>
@@ -353,9 +440,18 @@ export function renderProductsTable(products) {
 
   document.querySelectorAll(".js-delete-button").forEach((button) => {
     button.addEventListener("click", () => {
-      productIdToDelete = button.dataset.productId;
-      document.querySelector(".js-delete-name").innerHTML = button.dataset.productName;
-      deleteModal.showModal();
+      // [ ] = an array with just this one id, so it uses the same delete as the bulk button
+      openDeleteModal([button.dataset.productId], `"${button.dataset.productName}"`);
     });
   });
+
+  // a checkbox fires "change" when it's ticked or unticked
+  document.querySelectorAll(".js-row-checkbox").forEach((rowCheckbox) => {
+    rowCheckbox.addEventListener("change", () => {
+      updateSelectedProducts();
+    });
+  });
+
+  // new rows start unticked, so a new page / filter / sort / delete clears the selection too
+  updateSelectedProducts();
 }
