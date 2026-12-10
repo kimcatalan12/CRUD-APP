@@ -2,6 +2,7 @@ import { renderIcons } from "./icons";
 import { productList } from "./main";
 import { saveToStorage } from "./storage";
 import { openEditForm } from "./form";
+import { openStockModal } from "./stock";
 
 // button modal part
 const deleteModal = document.querySelector(".js-delete-modal");
@@ -494,6 +495,9 @@ export function renderProductsTable(products) {
                             <td>${qty}</td>
                             <td>
                                 <div class="flex justify-end gap-1">
+                                    <button class="btn btn-ghost btn-sm btn-square js-stock-button" data-product-id="${id}" aria-label="Stock in or out ${name}">
+                                        <i data-lucide="arrow-up-down" class="size-4"></i>
+                                    </button>
                                     <button class="btn btn-ghost btn-sm btn-square js-edit-button" data-product-id="${id}" aria-label="Edit ${name}">
                                         <i data-lucide="pencil" class="size-4"></i>
                                     </button>
@@ -510,7 +514,13 @@ export function renderProductsTable(products) {
   // the new rows have <i data-lucide> tags, so turn them into icons
   renderIcons();
 
-  // the edit and delete buttons only exist now, so add their listeners after rendering
+  // the stock, edit and delete buttons only exist now, so add their listeners after rendering
+  document.querySelectorAll(".js-stock-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      openStockModal(button.dataset.productId);
+    });
+  });
+
   document.querySelectorAll(".js-edit-button").forEach((button) => {
     button.addEventListener("click", () => {
       openEditForm(button.dataset.productId);

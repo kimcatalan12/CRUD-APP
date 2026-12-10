@@ -205,6 +205,41 @@
         </form>
     </dialog>
 
+    <!-- Stock modal: add or take out qty without opening the whole edit form -->
+    <dialog class="modal js-stock-modal">
+        <div class="modal-box max-w-sm">
+            <h2 class="text-lg font-bold">Stock: <span class="js-stock-name"></span></h2>
+            <p class="text-sm opacity-70">In stock now: <span class="font-medium js-stock-current-qty"></span></p>
+
+            <!-- min="1" step="1" required = the browser itself blocks empty, 0, -5 and 2.5 -->
+            <form method="dialog" class="js-stock-form">
+                <fieldset class="fieldset">
+                    <label class="label" for="stock-amount">Amount</label>
+                    <input id="stock-amount" type="number" class="input w-full js-stock-amount-input" min="1" step="1"
+                        placeholder="0" required>
+                    <!-- shown by renderStockError() in stock.js, ex: taking out more than there is -->
+                    <p class="hidden text-error js-stock-error"></p>
+                </fieldset>
+
+                <div class="modal-action">
+                    <button type="button" class="btn js-stock-cancel-button">Cancel</button>
+                    <!-- Stock in comes first, so the Enter key = Stock in (the first submit button in a form) -->
+                    <button class="btn btn-success" data-stock-type="in">
+                        <i data-lucide="plus" class="size-4"></i>
+                        Stock in
+                    </button>
+                    <button class="btn btn-warning" data-stock-type="out">
+                        <i data-lucide="minus" class="size-4"></i>
+                        Stock out
+                    </button>
+                </div>
+            </form>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
+
     <!-- Delete modal: same one for one product and for the checked ones -->
     <dialog class="modal js-delete-modal">
         <div class="modal-box max-w-sm">

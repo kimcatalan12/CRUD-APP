@@ -20,7 +20,8 @@ export function renderCategoryOptions() {
   document.querySelector(".js-category-input").innerHTML += optionsHTML;
 }
 
-function renderSuccessMessage() {
+// export = stock.js shows the same "Product saved!" message
+export function renderSuccessMessage() {
   const successToast = document.querySelector(".js-success-toast");
 
   successToast.classList.remove("hidden");
