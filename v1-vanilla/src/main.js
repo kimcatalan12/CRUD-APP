@@ -1,7 +1,7 @@
 // first, so the colors switch before anything else is drawn
 import "./theme";
 import { products } from "./storage";
-import { renderFilteredTable } from "./table";
+import { renderFilteredTable, loadStateFromUrl } from "./table";
 import { renderIcons } from "./icons";
 import { renderCategoryOptions } from "./form";
 import "./export";
@@ -33,5 +33,7 @@ export class Product {
 export const productList = products.map((productDetails) => new Product(productDetails));
 
 renderCategoryOptions();
+// after the category options exist, before the first render
+loadStateFromUrl();
 // goes through the filters, sort and rows per page, not just the raw list
 renderFilteredTable();

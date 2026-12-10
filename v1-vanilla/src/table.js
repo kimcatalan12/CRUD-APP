@@ -206,6 +206,9 @@ export function renderFilteredTable() {
   renderPagination(totalPages);
   renderProductsTable(pageProducts);
   renderShowingText(start, pageProducts.length, filteredProducts.length);
+
+  // every search / filter / sort / page / rows change comes through here, so one call covers all
+  saveStateToUrl();
 }
 
 // "Showing 11–20 of 57": which rows are on this page, out of all the products that match
@@ -335,6 +338,82 @@ function renderSortIcon(clickedButton) {
 
   // renderProductsTable() calls renderIcons(), which turns this <i> into the arrow
   clickedButton.querySelector(".js-sort-icon").innerHTML = `<i data-lucide="${arrowName}" class="size-3.5"></i>`;
+}
+
+// URL part
+// the search, filters, sort and page are kept in the URL after the "?"
+// ex: ?search=mouse&category=Electronics&sortBy=price&sortDirection=desc&page=2
+// so a refresh (F5) or a copied link opens the same view
+
+// the columns that can be sorted (anything else in the URL is ignored)
+const sortableColumns = ["name", "sku", "price", "qty"];
+
+// writes the current choices into the URL, called by renderFilteredTable()
+function saveStateToUrl() {
+  // URLSearchParams = a helper that builds the "a=1&b=2" text for you
+  const params = new URLSearchParams();
+  const searchText = searchInput.value.trim();
+
+  // only add what is different from the start, so a fresh page keeps a clean URL
+  if (searchText !== "") {
+    params.set("search", searchText);
+  }
+  if (categoryFilter.value !== "") {
+    params.set("category", categoryFilter.value);
+  }
+  if (lowStockFilter.checked) {
+    params.set("lowStock", "1");
+  }
+  if (sortBy !== "") {
+    params.set("sortBy", sortBy);
+    params.set("sortDirection", sortDirection);
+  }
+  if (currentPage !== 1) {
+    params.set("page", currentPage);
+  }
+  if (rowsSelect.value !== "10") {
+    params.set("rows", rowsSelect.value);
+  }
+
+  // toString() = "search=mouse&page=2" (spaces and symbols are made URL-safe for you)
+  const queryString = params.toString();
+  // nothing to remember = just the page path, so no lonely "?" at the end
+  const newUrl = queryString === "" ? location.pathname : `?${queryString}`;
+
+  // changes the address bar WITHOUT reloading the page
+  // replaceState (not pushState) = no new Back-button step for every letter typed
+  history.replaceState(null, "", newUrl);
+}
+
+// reads the URL when the page opens and puts the choices back
+// main.js calls it after renderCategoryOptions(), so the category options already exist
+export function loadStateFromUrl() {
+  // location.search = the part after the "?" in the address bar
+  const params = new URLSearchParams(location.search);
+
+  // get() gives null when the key is not in the URL, so ?? "" = use "" instead
+  searchInput.value = params.get("search") ?? "";
+  // a category that isn't an option leaves the dropdown on "All categories" by itself
+  categoryFilter.value = params.get("category") ?? "";
+  lowStockFilter.checked = params.get("lowStock") === "1";
+
+  rowsSelect.value = params.get("rows") ?? "10";
+  // ex: ?rows=7 is not an option, so the select would be empty → Number("") = 0 rows per page
+  if (rowsSelect.value === "") {
+    rowsSelect.value = "10";
+  }
+
+  const urlSortBy = params.get("sortBy");
+  if (sortableColumns.includes(urlSortBy)) {
+    sortBy = urlSortBy;
+    sortDirection = params.get("sortDirection") === "desc" ? "desc" : "asc";
+    renderSortIcon(document.querySelector(`.js-sort-button[data-sort-by="${sortBy}"]`));
+  }
+
+  // Number(null) = 0 and Number("abc") = NaN, both fail ">= 1", so they go to page 1
+  // a page that's too big (ex: 999) is fixed later by renderFilteredTable()
+  const urlPage = Number(params.get("page"));
+  currentPage = urlPage >= 1 ? Math.floor(urlPage) : 1;
 }
 
 // text is compared in small letters, so "apple" and "Banana" still go A → Z
