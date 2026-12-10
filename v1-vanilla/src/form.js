@@ -1,5 +1,5 @@
 import { Product, productList } from "./main";
-import { renderFilteredTable } from "./table";
+import { renderFirstPage } from "./table";
 import { categories, saveToStorage } from "./storage";
 
 const productModal = document.querySelector(".js-product-modal");
@@ -88,10 +88,13 @@ productForm.addEventListener("submit", (event) => {
     category: document.querySelector(".js-category-input").value,
     price: document.querySelector(".js-price-input").value,
     qty: Number(qtyInput.value),
+    // adding AND editing both count as a change, so it moves to the top
+    updatedAt: Date.now(),
   });
 
   if (productIdToEdit) {
-    // replace the old product in the same spot, so the row doesn't move
+    // replace the old product in the same spot in productList
+    // (where it shows in the table comes from updatedAt / the sort, not from this spot)
     productList.forEach((product, index) => {
       if (product.id === productIdToEdit) {
         productList[index] = savedProduct;
@@ -102,7 +105,8 @@ productForm.addEventListener("submit", (event) => {
   }
 
   saveToStorage(productList);
-  renderFilteredTable();
+  // page 1, so the saved product is seen at the top
+  renderFirstPage();
   productForm.reset();
   productIdToEdit = "";
   renderSuccessMessage();

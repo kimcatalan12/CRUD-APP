@@ -130,7 +130,8 @@ const lowStockLimit = 5;
 let currentPage = 1;
 
 // a new search / filter / sort / rows choice changes the whole list, so start again on page 1
-function renderFirstPage() {
+// export = form.js and stock.js use it too, so a saved product is seen at the top of page 1
+export function renderFirstPage() {
   currentPage = 1;
   renderFilteredTable();
 }
@@ -430,7 +431,10 @@ function getSortValue(product) {
 
 // sort() changes the array it's called on: here that's the filtered copy, not productList
 function sortProducts(products) {
+  // no header clicked: the newest added / edited / stocked product goes first
   if (sortBy === "") {
+    // b - a: a bigger number (newer time) goes first
+    products.sort((productA, productB) => productB.updatedAt - productA.updatedAt);
     return;
   }
 

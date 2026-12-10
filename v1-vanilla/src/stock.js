@@ -1,5 +1,5 @@
 import { productList } from "./main";
-import { renderFilteredTable } from "./table";
+import { renderFirstPage } from "./table";
 import { saveToStorage } from "./storage";
 import { renderSuccessMessage } from "./form";
 
@@ -71,8 +71,11 @@ stockForm.addEventListener("submit", (event) => {
     productToStock.qty -= amount;
   }
 
-  // same as add / edit: update → save → re-render
+  // stock in / out counts as a change too, so it moves to the top
+  productToStock.updatedAt = Date.now();
+
+  // same as add / edit: update → save → re-render (page 1, so it's seen at the top)
   saveToStorage(productList);
-  renderFilteredTable();
+  renderFirstPage();
   renderSuccessMessage();
 });
