@@ -5,6 +5,7 @@ import { categories, saveToStorage } from "./storage";
 const productModal = document.querySelector(".js-product-modal");
 const productModalTitle = document.querySelector(".js-product-modal-title");
 const productForm = document.querySelector(".js-product-form");
+const qtyInput = document.querySelector(".js-qty-input");
 
 // "" = adding a new product, an id = editing that product
 let productIdToEdit = "";
@@ -41,6 +42,8 @@ document.querySelector(".js-add-button").addEventListener("click", () => {
   productIdToEdit = "";
   productModalTitle.innerHTML = "Add Item";
   productForm.reset();
+  // a new product must have at least 1 in stock
+  qtyInput.min = "1";
   productModal.showModal();
 });
 
@@ -65,7 +68,9 @@ export function openEditForm(productId) {
   document.querySelector(".js-sku-input").value = matchingProduct.sku;
   document.querySelector(".js-category-input").value = matchingProduct.category;
   document.querySelector(".js-price-input").value = matchingProduct.price;
-  document.querySelector(".js-qty-input").value = matchingProduct.qty;
+  qtyInput.value = matchingProduct.qty;
+  // editing can keep 0 (a product that sold out), only negative numbers are blocked
+  qtyInput.min = "0";
 
   productModal.showModal();
 }
@@ -82,7 +87,7 @@ productForm.addEventListener("submit", (event) => {
     sku: document.querySelector(".js-sku-input").value.trim(),
     category: document.querySelector(".js-category-input").value,
     price: document.querySelector(".js-price-input").value,
-    qty: Number(document.querySelector(".js-qty-input").value),
+    qty: Number(qtyInput.value),
   });
 
   if (productIdToEdit) {
