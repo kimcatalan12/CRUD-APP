@@ -2,6 +2,7 @@ import { productList } from "./main";
 import { renderFirstPage } from "./table";
 import { saveToStorage } from "./storage";
 import { renderSuccessMessage } from "./form";
+import { escapeHTML } from "./utils/escapeHTML";
 
 const stockModal = document.querySelector(".js-stock-modal");
 const stockForm = document.querySelector(".js-stock-form");
@@ -28,7 +29,7 @@ export function openStockModal(productId) {
 
   productToStock = matchingProduct;
 
-  document.querySelector(".js-stock-name").innerHTML = matchingProduct.name;
+  document.querySelector(".js-stock-name").innerHTML = escapeHTML(matchingProduct.name);
   document.querySelector(".js-stock-current-qty").innerHTML = matchingProduct.qty;
 
   stockForm.reset();

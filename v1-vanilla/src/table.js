@@ -3,6 +3,7 @@ import { productList } from "./main";
 import { saveToStorage } from "./storage";
 import { openEditForm } from "./form";
 import { openStockModal } from "./stock";
+import { escapeHTML } from "./utils/escapeHTML";
 
 // button modal part
 const deleteModal = document.querySelector(".js-delete-modal");
@@ -487,7 +488,12 @@ export function renderProductsTable(products) {
   let productsHTML = "";
 
   products.forEach((product) => {
-    const { id, name, sku, category, qty } = product;
+    const { id, qty } = product;
+    // escaped once here, then used in every spot below (text AND attributes like aria-label)
+    const name = escapeHTML(product.name);
+    const sku = escapeHTML(product.sku);
+    const category = escapeHTML(product.category);
+
     productsHTML += `<tr class="hover:bg-base-200">
                             <td>
                                 <input type="checkbox" class="checkbox checkbox-sm js-row-checkbox" data-product-id="${id}" aria-label="Select ${name}">
@@ -534,7 +540,8 @@ export function renderProductsTable(products) {
   document.querySelectorAll(".js-delete-button").forEach((button) => {
     button.addEventListener("click", () => {
       // [ ] = an array with just this one id, so it uses the same delete as the bulk button
-      openDeleteModal([button.dataset.productId], `"${button.dataset.productName}"`);
+      // dataset gives the name back as normal text (&quot; → "), so escape it again for innerHTML
+      openDeleteModal([button.dataset.productId], `"${escapeHTML(button.dataset.productName)}"`);
     });
   });
 

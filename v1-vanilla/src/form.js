@@ -1,6 +1,7 @@
 import { Product, productList } from "./main";
 import { renderFirstPage } from "./table";
 import { categories, saveToStorage } from "./storage";
+import { escapeHTML } from "./utils/escapeHTML";
 
 const productModal = document.querySelector(".js-product-modal");
 const productModalTitle = document.querySelector(".js-product-modal-title");
@@ -120,7 +121,7 @@ productForm.addEventListener("submit", (event) => {
   if (isSkuTaken(sku)) {
     // preventDefault() stops method="dialog" from closing the modal, so the message can be read
     event.preventDefault();
-    renderSkuError(`Another product already has SKU "${sku}".`);
+    renderSkuError(`Another product already has SKU "${escapeHTML(sku)}".`);
     skuInput.focus();
     return;
   }
