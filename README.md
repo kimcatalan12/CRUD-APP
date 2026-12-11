@@ -4,30 +4,38 @@ A ready-to-use **CRUD template** (Create, Read, Update, Delete) for managing a l
 
 No framework and no backend: open it, run it, and start changing it.
 
-<!-- Add a screenshot here:
-![Screenshot of the CRUD template](screenshot.png)
--->
+![CRUD Template: product table with search, filters, sorting and pagination](docs/screenshot-desktop.png)
+
+<p align="center">
+  <img src="docs/screenshot-delete.png" alt="Delete confirm listing the 2 checked products" width="64%">
+  &nbsp;
+  <img src="docs/screenshot-mobile.png" alt="The template on a phone" width="22%">
+</p>
 
 ## Features
 
-**CRUD**
+### CRUD
+
 - **Create** items with a form that checks for missing fields, prices of 0 and duplicate SKUs
 - **Read** items in a table with prices in pesos (₱)
 - **Update** items in the same form, or change the quantity quickly with **Stock in / Stock out**
 - **Delete** one item or **many at once** with checkboxes, with a confirm step that lists what will be deleted
 
-**Finding items**
+### Finding items
+
 - **Search** by name or SKU as you type
 - **Filter** by category, and a **Low stock** toggle (5 or less)
 - **Sort** by clicking a column header, ascending or descending
 - **Pagination** with 5, 10 or 20 rows per page
 - Search, filters, sort and page are **kept in the URL**, so a refresh or a shared link opens the same view
 
-**Data**
+### Data
+
 - **Saved in the browser** (`localStorage`), so the data stays after a refresh
 - **Export CSV** of what the table shows, and **Import CSV** with a report of skipped rows
 
-**UI**
+### UI
+
 - **Toast messages** after every action (added, updated, deleted, exported...)
 - **Tooltips** on buttons and helper text in the forms
 - Zebra rows and a **sticky table header**
@@ -52,17 +60,17 @@ npm install
 npm run dev
 ```
 
-Then open the link Vite shows (usually http://localhost:5173).
+Then open the link Vite shows (usually <http://localhost:5173>).
 
 | Command | What it does |
-|---|---|
+| --- | --- |
 | `npm run dev` | starts the dev server, the page reloads when you save a file |
 | `npm run build` | makes the final files in `dist/`, ready to upload |
 | `npm run preview` | shows the `dist/` build locally, to check it before uploading |
 
 ## Project structure
 
-```
+```text
 v1-vanilla/
 ├── index.html          the page: header, toolbar, table, footer, modals
 ├── vite.config.js      Vite + Tailwind setup
@@ -86,7 +94,7 @@ v1-vanilla/
 ### Quick changes
 
 | What | Where |
-|---|---|
+| --- | --- |
 | App title | `<title>` and `<h1>` in `index.html` |
 | Sample data (shown the first time) | `defaultProducts` in `src/storage.js` |
 | Categories | `categories` in `src/storage.js` (the form, filter and CSV import all use it) |
@@ -127,7 +135,7 @@ The template is **always light**, even when the computer is in dark mode, so it 
 
 Import and Export use the same columns, with this first line:
 
-```
+```csv
 Name,SKU,Category,Price,Qty
 "Mechanical Keyboard","KB-001","Electronics",2500,12
 ```
