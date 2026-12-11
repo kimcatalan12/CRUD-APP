@@ -6,6 +6,17 @@
   themes: light --default, dark;
 }
 
+/* no tooltips on touch screens (phones, tablets) */
+/* (hover: none) = the device can't hover, so a tapped tooltip would stay stuck on screen */
+/* display: none also stops a hidden tooltip near the edge from making the page scroll sideways */
+/* the helper text in the modals still explains everything there */
+@media (hover: none) {
+  .tooltip::before,
+  .tooltip::after {
+    display: none;
+  }
+}
+
 /* table header color that is NOT see-through */
 /* bg-primary/10 is 90% transparent, so a sticky header would show the rows scrolling under it */
 /* color-mix = 10% primary + 90% base-100 mixed into one solid color (still switches with dark mode) */

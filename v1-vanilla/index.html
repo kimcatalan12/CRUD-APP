@@ -14,38 +14,43 @@
         <section class="card bg-base-100 shadow-sm">
 
             <!-- Header: title + Add Item button -->
-            <header class="flex items-center justify-between gap-4 border-b border-base-300 p-4">
-                <h1 class="flex items-center gap-2 text-xl font-bold">
+            <!-- flex-wrap = on a phone the buttons move to a 2nd line instead of going past the edge -->
+            <!-- gap-x-4 gap-y-3 = space between title and buttons side by side (x), and between the 2 lines when wrapped (y) -->
+            <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-base-300 p-4">
+                <!-- text-lg on phones, text-xl from sm (640px) up -->
+                <h1 class="flex items-center gap-2 text-lg font-bold sm:text-xl">
                     <i data-lucide="package" class="size-6 text-primary"></i>
                     Product Manager
                 </h1>
-                <div class="flex items-center gap-2">
+                <!-- ml-auto = when wrapped to the 2nd line, the buttons still sit on the right -->
+                <div class="ml-auto flex items-center gap-2">
                     <!-- tooltip = daisyUI: data-tip is the text shown on hover (or when the button is focused with Tab) -->
                     <!-- tooltip-bottom = show it under the button, so it doesn't go off the top of the screen -->
-                    <!-- on phones only the icon shows, to save space -->
+                    <!-- phones: small buttons (btn-sm) with short labels "Export" / "Import", so all 3 fit on the 2nd line -->
+                    <!-- from sm (640px) up: normal size (sm:btn-md) and the full label, " CSV" is added -->
                     <div class="tooltip tooltip-bottom"
                         data-tip="Download the products you see (search and filters included) as a CSV file">
-                        <button class="btn btn-ghost js-export-button" aria-label="Export to CSV">
+                        <button class="btn btn-ghost btn-sm sm:btn-md js-export-button" aria-label="Export to CSV">
                             <i data-lucide="download" class="size-4"></i>
-                            <span class="hidden sm:inline">Export CSV</span>
+                            Export<span class="hidden sm:inline">&nbsp;CSV</span>
                         </button>
                     </div>
                     <!-- the real file picker is hidden (it can't be styled), this button "clicks" it from import.js -->
                     <div class="tooltip tooltip-bottom"
                         data-tip="Add products from a CSV file (Name, SKU, Category, Price, Qty). Rows with a SKU that already exists are skipped">
-                        <button class="btn btn-ghost js-import-button" aria-label="Import from CSV">
+                        <button class="btn btn-ghost btn-sm sm:btn-md js-import-button" aria-label="Import from CSV">
                             <i data-lucide="upload" class="size-4"></i>
-                            <span class="hidden sm:inline">Import CSV</span>
+                            Import<span class="hidden sm:inline">&nbsp;CSV</span>
                         </button>
                     </div>
                     <!-- accept = the file window only shows .csv files -->
                     <input type="file" accept=".csv" class="hidden js-import-input">
                     <div class="tooltip tooltip-bottom" data-tip="Add a new product">
-                        <button class="btn btn-primary js-add-button">
+                        <button class="btn btn-primary btn-sm sm:btn-md js-add-button">
                             <i data-lucide="plus" class="size-4"></i>
                             Add Item
                         </button>
-                        </div>
+                    </div>
                 </div>
             </header>
 
@@ -73,8 +78,8 @@
                             <i data-lucide="rotate-ccw" class="size-4"></i>
                             Reset
                         </button>
-                        </div>
-                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Bulk delete bar: hidden until at least one row is checked, shown by renderBulkDeleteBar() in table.js -->
@@ -85,7 +90,7 @@
                         <i data-lucide="trash-2" class="size-4"></i>
                         Delete selected
                     </button>
-                    </div>
+                </div>
             </div>
 
             <!-- Table (scrolls sideways on mobile, and up/down inside this box when there are many rows) -->
@@ -108,6 +113,8 @@
                                         aria-label="Select all products on this page">
                                 </div>
                             </th>
+                            <!-- 2nd column (not last), so on a phone the buttons are on screen without scrolling sideways -->
+                            <th>Actions</th>
                             <th>
                                 <div class="tooltip tooltip-bottom" data-tip="Click to sort A → Z, click again for Z → A">
                                     <button class="flex cursor-pointer items-center gap-1 js-sort-button" data-sort-by="name">
@@ -141,7 +148,6 @@
                                     </button>
                                 </div>
                             </th>
-                            <th class="text-right">Actions</th>
                         </tr>
                     </thead>
 
@@ -210,7 +216,8 @@
                     <label class="label" for="sku">SKU</label>
                     <input id="sku" name="sku" type="text" class="input w-full js-sku-input" required>
                     <!-- class="label" under an input = daisyUI's small helper text -->
-                    <p class="label">Your own product code, ex: KB-001. Each product needs a different one.</p>
+                    <!-- whitespace-normal: daisyUI's .label is nowrap (one line), so long text went past the right edge on phones -->
+                    <p class="label whitespace-normal">Your own product code, ex: KB-001. Each product needs a different one.</p>
                     <!-- shown by renderSkuError() in form.js when another product already has this SKU -->
                     <p class="hidden text-error js-sku-error"></p>
 
@@ -225,13 +232,13 @@
                         <input id="price" name="price" type="number" class="js-price-input" min="0.01" step="0.01"
                             placeholder="0.00" required>
                     </label>
-                    <p class="label">Selling price for 1 piece. At least ₱0.01.</p>
+                    <p class="label whitespace-normal">Selling price for 1 piece. At least ₱0.01.</p>
 
                     <label class="label" for="qty">Quantity</label>
                     <!-- min is changed by form.js: 1 when adding, 0 when editing (stock-out can make qty 0) -->
                     <input id="qty" name="qty" type="number" class="input w-full js-qty-input" min="1" step="1"
                         placeholder="0" required>
-                    <p class="label">How many you have now. A new product needs at least 1.</p>
+                    <p class="label whitespace-normal">How many you have now. A new product needs at least 1.</p>
                 </fieldset>
 
                 <div class="modal-action">
@@ -264,12 +271,13 @@
                     <label class="label" for="stock-amount">Amount</label>
                     <input id="stock-amount" type="number" class="input w-full js-stock-amount-input" min="1" step="1"
                         placeholder="0" required>
-                    <p class="label">How many pieces came in or went out (whole number, 1 or more).</p>
+                    <p class="label whitespace-normal">How many pieces came in or went out (whole number, 1 or more).</p>
                     <!-- shown by renderStockError() in stock.js, ex: taking out more than there is -->
                     <p class="hidden text-error js-stock-error"></p>
                 </fieldset>
 
-                <div class="modal-action">
+                <!-- flex-wrap = on a phone the 3 buttons don't fit in one row, so they go to a 2nd line instead of past the box -->
+                <div class="modal-action flex-wrap">
                     <button type="button" class="btn js-stock-cancel-button">Cancel</button>
                     <!-- Stock in comes first, so the Enter key = Stock in (the first submit button in a form) -->
                     <!-- the buttons are still inside the form, so the div around them doesn't change how they submit -->

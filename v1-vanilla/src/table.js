@@ -506,31 +506,32 @@ export function renderProductsTable(products) {
                             <td>
                                 <input type="checkbox" class="checkbox checkbox-sm js-row-checkbox" data-product-id="${id}" aria-label="Select ${name}">
                             </td>
-                            <td class="font-medium">${name}</td>
-                            <td>${sku}</td>
-                            <td><span class="badge badge-soft badge-primary">${category}</span></td>
-                            <td>${product.formatPrice()}</td>
-                            <td>${qty}</td>
                             <td>
-                                <!-- tooltip-left: the buttons are at the right edge, so the text opens to the left (stays inside the table) -->
-                                <div class="flex justify-end gap-1">
-                                    <div class="tooltip tooltip-left" data-tip="Stock in / out: change the qty without the edit form">
+                                <!-- Actions is the 2nd column (on screen on phones without scrolling sideways) -->
+                                <!-- tooltip-right: the buttons are near the left edge, so the text opens to the right (stays inside the table) -->
+                                <div class="flex gap-1">
+                                    <div class="tooltip tooltip-right" data-tip="Stock in / out: change the qty without the edit form">
                                         <button class="btn btn-ghost btn-sm btn-square js-stock-button" data-product-id="${id}" aria-label="Stock in or out ${name}">
                                             <i data-lucide="arrow-up-down" class="size-4"></i>
                                         </button>
                                     </div>
-                                    <div class="tooltip tooltip-left" data-tip="Edit this product">
+                                    <div class="tooltip tooltip-right" data-tip="Edit this product">
                                         <button class="btn btn-ghost btn-sm btn-square js-edit-button" data-product-id="${id}" aria-label="Edit ${name}">
                                             <i data-lucide="pencil" class="size-4"></i>
                                         </button>
                                     </div>
-                                    <div class="tooltip tooltip-left" data-tip="Delete this product">
+                                    <div class="tooltip tooltip-right" data-tip="Delete this product">
                                         <button class="btn btn-ghost btn-sm btn-square text-error js-delete-button" data-product-id="${id}" data-product-name="${name}" aria-label="Delete ${name}">
                                             <i data-lucide="trash-2" class="size-4"></i>
                                         </button>
                                     </div>
                                 </div>
                             </td>
+                            <td class="font-medium">${name}</td>
+                            <td>${sku}</td>
+                            <td><span class="badge badge-soft badge-primary">${category}</span></td>
+                            <td>${product.formatPrice()}</td>
+                            <td>${qty}</td>
                         </tr>`;
   });
 
