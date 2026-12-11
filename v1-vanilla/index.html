@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A product list manager for a small store.">
+    <meta name="description" content="A ready-to-use CRUD template: add, view, edit and delete items with search, filters, sorting and CSV import / export.">
     <link rel="stylesheet" href="src/input.css">
-    <title>Product Manager</title>
+    <title>CRUD Template</title>
 </head>
 
 <body class="min-h-screen bg-base-200">
@@ -17,14 +17,14 @@
             <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-base-300 p-4">
                 <h1 class="flex items-center gap-2 text-lg font-bold sm:text-xl">
                     <i data-lucide="package" class="size-6 text-primary"></i>
-                    Product Manager
+                    CRUD Template
                 </h1>
                 <div class="ml-auto flex items-center gap-2">
                     <div class="tooltip tooltip-bottom"
                         data-tip="Download the products you see (search and filters included) as a CSV file">
                         <button class="btn btn-ghost btn-sm sm:btn-md js-export-button" aria-label="Export to CSV">
                             <i data-lucide="download" class="size-4"></i>
-                            Export<span class="hidden sm:inline">&nbsp;CSV</span>
+                            Export<span class="hidden sm:inline">CSV</span>
                         </button>
                     </div>
                     <!-- the file input can't be styled, so it's hidden and this button clicks it (import.js) -->
@@ -32,7 +32,7 @@
                         data-tip="Add products from a CSV file (Name, SKU, Category, Price, Qty). Rows with a SKU that already exists are skipped">
                         <button class="btn btn-ghost btn-sm sm:btn-md js-import-button" aria-label="Import from CSV">
                             <i data-lucide="upload" class="size-4"></i>
-                            Import<span class="hidden sm:inline">&nbsp;CSV</span>
+                            Import<span class="hidden sm:inline">CSV</span>
                         </button>
                     </div>
                     <input type="file" accept=".csv" class="hidden js-import-input">
