@@ -2,6 +2,7 @@ import { Product, productList } from "./main";
 import { renderFirstPage } from "./table";
 import { categories, saveToStorage } from "./storage";
 import { escapeHTML } from "./utils/escapeHTML";
+import { renderToast } from "./toast";
 
 const productModal = document.querySelector(".js-product-modal");
 const productModalTitle = document.querySelector(".js-product-modal-title");
@@ -53,17 +54,6 @@ export function renderCategoryOptions() {
 
   document.querySelector(".js-category-filter").innerHTML += optionsHTML;
   document.querySelector(".js-category-input").innerHTML += optionsHTML;
-}
-
-// export = stock.js shows the same "Product saved!" message
-export function renderSuccessMessage() {
-  const successToast = document.querySelector(".js-success-toast");
-
-  successToast.classList.remove("hidden");
-
-  setTimeout(() => {
-    successToast.classList.add("hidden");
-  }, 3000);
 }
 
 // ? close() is the opposite of showModal(): it closes the <dialog>
@@ -153,7 +143,11 @@ productForm.addEventListener("submit", (event) => {
   saveToStorage(productList);
   // page 1, so the saved product is seen at the top
   renderFirstPage();
+
+  // read productIdToEdit BEFORE it's cleared below: an id = it was an edit
+  const savedWord = productIdToEdit ? "updated" : "added";
+  renderToast(`"${savedProduct.name}" ${savedWord}.`);
+
   productForm.reset();
   productIdToEdit = "";
-  renderSuccessMessage();
 });

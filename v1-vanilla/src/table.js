@@ -4,6 +4,7 @@ import { saveToStorage } from "./storage";
 import { openEditForm } from "./form";
 import { openStockModal } from "./stock";
 import { escapeHTML } from "./utils/escapeHTML";
+import { renderToast } from "./toast";
 
 // button modal part
 const deleteModal = document.querySelector(".js-delete-modal");
@@ -11,17 +12,23 @@ const deleteModal = document.querySelector(".js-delete-modal");
 // remembers which products the delete modal is asking about
 // one id (trash button on a row) or many ids (Delete selected)
 let productIdsToDelete = [];
+// what the modal and the toast call them: "Keyboard" (with quotes) or 3 products
+let deleteNameToShow = "";
 
 // the modal's Delete button: only here do the products really get removed
 document.querySelector(".js-confirm-delete-button").addEventListener("click", () => {
   deleteProducts(productIdsToDelete);
+  // info (blue), not success: deleting isn't "good news", just a heads-up that it's gone
+  renderToast(`${deleteNameToShow} deleted.`, "info");
 });
 
 // fills the modal title, then opens it
 // ex: Delete "Keyboard"?  or  Delete 3 products?
+// deleteName = plain text, it's escaped here (and renderToast escapes it on its own)
 function openDeleteModal(productIds, deleteName) {
   productIdsToDelete = productIds;
-  document.querySelector(".js-delete-name").innerHTML = deleteName;
+  deleteNameToShow = deleteName;
+  document.querySelector(".js-delete-name").innerHTML = escapeHTML(deleteName);
   deleteModal.showModal();
 }
 
@@ -549,7 +556,8 @@ export function renderProductsTable(products) {
     button.addEventListener("click", () => {
       // [ ] = an array with just this one id, so it uses the same delete as the bulk button
       // dataset gives the name back as normal text (&quot; → "), so escape it again for innerHTML
-      openDeleteModal([button.dataset.productId], `"${escapeHTML(button.dataset.productName)}"`);
+      // plain name: openDeleteModal() escapes it
+      openDeleteModal([button.dataset.productId], `"${button.dataset.productName}"`);
     });
   });
 

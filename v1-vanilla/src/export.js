@@ -1,9 +1,21 @@
 import { getFilteredProducts } from "./table";
+import { renderToast } from "./toast";
 
 // exports what the table is showing: same search, filters and sort, but ALL pages
 document.querySelector(".js-export-button").addEventListener("click", () => {
-  const csvText = makeCSV(getFilteredProducts());
-  downloadFile(csvText, `products-${getTodayDate()}.csv`);
+  const products = getFilteredProducts();
+
+  // an empty file (only the header line) is no use, so say why nothing downloaded
+  if (products.length === 0) {
+    renderToast("Nothing to export: no products match the search and filters.", "warning");
+    return;
+  }
+
+  const fileName = `products-${getTodayDate()}.csv`;
+  downloadFile(makeCSV(products), fileName);
+
+  const productWord = products.length === 1 ? "product" : "products";
+  renderToast(`Exported ${products.length} ${productWord} to ${fileName}.`, "info");
 });
 
 // CSV = one line per row, values separated by commas

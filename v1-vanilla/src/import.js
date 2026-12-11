@@ -1,6 +1,7 @@
 import { Product, productList } from "./main";
 import { renderFirstPage } from "./table";
 import { categories, saveToStorage } from "./storage";
+import { renderToast } from "./toast";
 
 const importInput = document.querySelector(".js-import-input");
 const importModal = document.querySelector(".js-import-modal");
@@ -98,6 +99,14 @@ function importProducts(csvText) {
   }
 
   const productWord = importedCount === 1 ? "product" : "products";
+
+  // everything went in: a toast is enough, nothing to read in a modal
+  if (skippedRows.length === 0 && importedCount > 0) {
+    renderToast(`Imported ${importedCount} ${productWord}.`);
+    return;
+  }
+
+  // some rows were skipped (or none were imported): the modal lists which rows and why
   renderImportResult(`Imported ${importedCount} ${productWord}, skipped ${skippedRows.length}.`, skippedRows);
 }
 

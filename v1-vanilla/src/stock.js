@@ -1,7 +1,7 @@
 import { productList } from "./main";
 import { renderFirstPage } from "./table";
 import { saveToStorage } from "./storage";
-import { renderSuccessMessage } from "./form";
+import { renderToast } from "./toast";
 import { escapeHTML } from "./utils/escapeHTML";
 
 const stockModal = document.querySelector(".js-stock-modal");
@@ -78,5 +78,9 @@ stockForm.addEventListener("submit", (event) => {
   // same as add / edit: update → save → re-render (page 1, so it's seen at the top)
   saveToStorage(productList);
   renderFirstPage();
-  renderSuccessMessage();
+
+  // ex: Stock in: +20 Wireless Mouse (now 50).
+  const sign = stockType === "in" ? "+" : "−";
+  const stockWord = stockType === "in" ? "Stock in" : "Stock out";
+  renderToast(`${stockWord}: ${sign}${amount} ${productToStock.name} (now ${productToStock.qty}).`);
 });

@@ -188,12 +188,9 @@
     </main>
 
     <!-- Success message (hidden until a product is saved) -->
-    <div class="toast toast-top toast-center hidden js-success-toast">
-        <div role="alert" class="alert alert-success alert-soft">
-            <i data-lucide="circle-check" class="size-5"></i>
-            <span>Product saved!</span>
-        </div>
-    </div>
+    <!-- z-50 = above the sticky table header and the modals' dark background -->
+    <!-- the message, color and icon are filled by renderToast() in toast.js -->
+    <div class="toast toast-top toast-center z-50 hidden js-toast"></div>
 
     <!-- Add / Edit modal (same form for both) -->
     <dialog class="modal js-product-modal">
