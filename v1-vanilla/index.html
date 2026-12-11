@@ -20,24 +20,36 @@
                     Product Manager
                 </h1>
                 <div class="flex items-center gap-2">
-                    <!-- icon and aria-label are filled by renderTheme() in theme.js -->
-                    <button class="btn btn-ghost btn-square js-theme-button"></button>
+                    <!-- tooltip = daisyUI: data-tip is the text shown on hover (or when the button is focused with Tab) -->
+                    <!-- tooltip-bottom = show it under the button, so it doesn't go off the top of the screen -->
+                    <!-- icon and aria-label (button) + data-tip (tooltip) are filled by renderTheme() in theme.js -->
+                    <div class="tooltip tooltip-bottom js-theme-tooltip">
+                        <button class="btn btn-ghost btn-square js-theme-button"></button>
+                    </div>
                     <!-- on phones only the icon shows, to save space -->
-                    <button class="btn btn-ghost js-export-button" aria-label="Export to CSV">
-                        <i data-lucide="download" class="size-4"></i>
-                        <span class="hidden sm:inline">Export CSV</span>
-                    </button>
+                    <div class="tooltip tooltip-bottom"
+                        data-tip="Download the products you see (search and filters included) as a CSV file">
+                        <button class="btn btn-ghost js-export-button" aria-label="Export to CSV">
+                            <i data-lucide="download" class="size-4"></i>
+                            <span class="hidden sm:inline">Export CSV</span>
+                        </button>
+                    </div>
                     <!-- the real file picker is hidden (it can't be styled), this button "clicks" it from import.js -->
-                    <button class="btn btn-ghost js-import-button" aria-label="Import from CSV">
-                        <i data-lucide="upload" class="size-4"></i>
-                        <span class="hidden sm:inline">Import CSV</span>
-                    </button>
+                    <div class="tooltip tooltip-bottom"
+                        data-tip="Add products from a CSV file (Name, SKU, Category, Price, Qty). Rows with a SKU that already exists are skipped">
+                        <button class="btn btn-ghost js-import-button" aria-label="Import from CSV">
+                            <i data-lucide="upload" class="size-4"></i>
+                            <span class="hidden sm:inline">Import CSV</span>
+                        </button>
+                    </div>
                     <!-- accept = the file window only shows .csv files -->
                     <input type="file" accept=".csv" class="hidden js-import-input">
-                    <button class="btn btn-primary js-add-button">
-                        <i data-lucide="plus" class="size-4"></i>
-                        Add Item
-                    </button>
+                    <div class="tooltip tooltip-bottom" data-tip="Add a new product">
+                        <button class="btn btn-primary js-add-button">
+                            <i data-lucide="plus" class="size-4"></i>
+                            Add Item
+                        </button>
+                        </div>
                 </div>
             </header>
 
@@ -53,24 +65,31 @@
                 </select>
                 <!-- Low stock + Reset share one row: on phones toggle left / Reset right, from md up they sit next to the dropdown -->
                 <div class="flex items-center justify-between gap-3">
-                    <label class="label cursor-pointer gap-2 whitespace-nowrap">
-                        <input type="checkbox" class="toggle toggle-sm toggle-warning js-low-stock-filter">
-                        Low stock
-                    </label>
-                    <button class="btn btn-ghost js-reset-button">
-                        <i data-lucide="rotate-ccw" class="size-4"></i>
-                        Reset
-                    </button>
-                </div>
+                    <!-- "5" here must match lowStockLimit in table.js -->
+                    <div class="tooltip tooltip-bottom" data-tip="Show only products with 5 or less left, so you know what to restock">
+                        <label class="label cursor-pointer gap-2 whitespace-nowrap">
+                            <input type="checkbox" class="toggle toggle-sm toggle-warning js-low-stock-filter">
+                            Low stock
+                        </label>
+                    </div>
+                    <div class="tooltip tooltip-bottom" data-tip="Clear the search, category and low stock filter">
+                        <button class="btn btn-ghost js-reset-button">
+                            <i data-lucide="rotate-ccw" class="size-4"></i>
+                            Reset
+                        </button>
+                        </div>
+                        </div>
             </div>
 
             <!-- Bulk delete bar: hidden until at least one row is checked, shown by renderBulkDeleteBar() in table.js -->
             <div class="hidden items-center justify-between gap-3 border-b border-base-300 bg-base-200 px-4 py-2 js-bulk-delete-bar">
                 <p class="text-sm font-medium js-selected-count">0 selected</p>
-                <button class="btn btn-error btn-sm js-bulk-delete-button">
-                    <i data-lucide="trash-2" class="size-4"></i>
-                    Delete selected
-                </button>
+                <div class="tooltip tooltip-left" data-tip="Delete every checked product on this page">
+                    <button class="btn btn-error btn-sm js-bulk-delete-button">
+                        <i data-lucide="trash-2" class="size-4"></i>
+                        Delete selected
+                    </button>
+                    </div>
             </div>
 
             <!-- Table (scrolls sideways on mobile) -->
@@ -80,38 +99,46 @@
                     <thead>
                         <tr>
                             <!-- ticks / unticks every row on this page -->
+                            <!-- the tooltip is on a div, not the <th>: .tooltip sets display: inline-block, which breaks a table cell -->
+                            <!-- tooltip-right: there's no room on the left of the first column -->
                             <th>
-                                <input type="checkbox" class="checkbox checkbox-sm js-select-all-checkbox"
-                                    aria-label="Select all products on this page">
+                                <div class="tooltip tooltip-right" data-tip="Check every product on this page">
+                                    <input type="checkbox" class="checkbox checkbox-sm js-select-all-checkbox"
+                                        aria-label="Select all products on this page">
+                                </div>
                             </th>
                             <th>
-                                <button class="flex cursor-pointer items-center gap-1 js-sort-button"
-                                    data-sort-by="name">
-                                    Name
-                                    <span class="js-sort-icon"></span>
-                                </button>
+                                <div class="tooltip tooltip-bottom" data-tip="Click to sort A → Z, click again for Z → A">
+                                    <button class="flex cursor-pointer items-center gap-1 js-sort-button" data-sort-by="name">
+                                        Name
+                                        <span class="js-sort-icon"></span>
+                                    </button>
+                                </div>
                             </th>
                             <th>
-                                <button class="flex cursor-pointer items-center gap-1 js-sort-button"
-                                    data-sort-by="sku">
-                                    Number
-                                    <span class="js-sort-icon"></span>
-                                </button>
+                                <div class="tooltip tooltip-bottom" data-tip="The SKU: your own code for each product. Click to sort">
+                                    <button class="flex cursor-pointer items-center gap-1 js-sort-button" data-sort-by="sku">
+                                        Number
+                                        <span class="js-sort-icon"></span>
+                                    </button>
+                                </div>
                             </th>
                             <th>Category</th>
                             <th>
-                                <button class="flex cursor-pointer items-center gap-1 js-sort-button"
-                                    data-sort-by="price">
-                                    Price
-                                    <span class="js-sort-icon"></span>
-                                </button>
+                                <div class="tooltip tooltip-bottom" data-tip="Selling price for 1 piece, in pesos. Click to sort cheap → expensive">
+                                    <button class="flex cursor-pointer items-center gap-1 js-sort-button" data-sort-by="price">
+                                        Price
+                                        <span class="js-sort-icon"></span>
+                                    </button>
+                                </div>
                             </th>
                             <th>
-                                <button class="flex cursor-pointer items-center gap-1 js-sort-button"
-                                    data-sort-by="qty">
-                                    Qty
-                                    <span class="js-sort-icon"></span>
-                                </button>
+                                <div class="tooltip tooltip-bottom" data-tip="How many are in stock now. Click to sort few → many">
+                                    <button class="flex cursor-pointer items-center gap-1 js-sort-button" data-sort-by="qty">
+                                        Qty
+                                        <span class="js-sort-icon"></span>
+                                    </button>
+                                </div>
                             </th>
                             <th class="text-right">Actions</th>
                         </tr>
@@ -133,14 +160,16 @@
                 <!-- Rows + Showing share one row on phones: Rows left / Showing right -->
                 <!-- sm:contents = from sm up this div "disappears", so Rows, Showing and the page buttons spread out like before -->
                 <div class="flex w-full items-center justify-between gap-3 sm:contents">
-                    <label class="flex items-center gap-2">
-                        Rows:
-                        <select class="select select-sm w-20 js-rows-select">
-                            <option>5</option>
-                            <option selected>10</option>
-                            <option>20</option>
-                        </select>
-                    </label>
+                    <div class="tooltip tooltip-top" data-tip="How many products to show on each page">
+                        <label class="flex items-center gap-2">
+                            Rows:
+                            <select class="select select-sm w-20 js-rows-select">
+                                <option>5</option>
+                                <option selected>10</option>
+                                <option>20</option>
+                            </select>
+                        </label>
+                    </div>
 
                     <!-- filled by renderShowingText() in table.js -->
                     <p class="opacity-70 js-showing-text"></p>
@@ -182,6 +211,8 @@
 
                     <label class="label" for="sku">SKU</label>
                     <input id="sku" name="sku" type="text" class="input w-full js-sku-input" required>
+                    <!-- class="label" under an input = daisyUI's small helper text -->
+                    <p class="label">Your own product code, ex: KB-001. Each product needs a different one.</p>
                     <!-- shown by renderSkuError() in form.js when another product already has this SKU -->
                     <p class="hidden text-error js-sku-error"></p>
 
@@ -196,11 +227,13 @@
                         <input id="price" name="price" type="number" class="js-price-input" min="0.01" step="0.01"
                             placeholder="0.00" required>
                     </label>
+                    <p class="label">Selling price for 1 piece. At least ₱0.01.</p>
 
                     <label class="label" for="qty">Quantity</label>
                     <!-- min is changed by form.js: 1 when adding, 0 when editing (stock-out can make qty 0) -->
                     <input id="qty" name="qty" type="number" class="input w-full js-qty-input" min="1" step="1"
                         placeholder="0" required>
+                    <p class="label">How many you have now. A new product needs at least 1.</p>
                 </fieldset>
 
                 <div class="modal-action">
@@ -221,6 +254,11 @@
         <div class="modal-box max-w-sm">
             <h2 class="text-lg font-bold">Stock: <span class="js-stock-name"></span></h2>
             <p class="text-sm opacity-70">In stock now: <span class="font-medium js-stock-current-qty"></span></p>
+            <!-- explains the 2 buttons before they're used -->
+            <ul class="mt-3 space-y-1 rounded-box bg-base-200 p-3 text-sm">
+                <li><span class="font-medium text-success">Stock in</span> = new items arrived (a delivery), qty goes up</li>
+                <li><span class="font-medium text-warning">Stock out</span> = items sold or used, qty goes down</li>
+            </ul>
 
             <!-- min="1" step="1" required = the browser itself blocks empty, 0, -5 and 2.5 -->
             <form method="dialog" class="js-stock-form">
@@ -228,6 +266,7 @@
                     <label class="label" for="stock-amount">Amount</label>
                     <input id="stock-amount" type="number" class="input w-full js-stock-amount-input" min="1" step="1"
                         placeholder="0" required>
+                    <p class="label">How many pieces came in or went out (whole number, 1 or more).</p>
                     <!-- shown by renderStockError() in stock.js, ex: taking out more than there is -->
                     <p class="hidden text-error js-stock-error"></p>
                 </fieldset>
@@ -235,14 +274,19 @@
                 <div class="modal-action">
                     <button type="button" class="btn js-stock-cancel-button">Cancel</button>
                     <!-- Stock in comes first, so the Enter key = Stock in (the first submit button in a form) -->
-                    <button class="btn btn-success" data-stock-type="in">
-                        <i data-lucide="plus" class="size-4"></i>
-                        Stock in
-                    </button>
-                    <button class="btn btn-warning" data-stock-type="out">
-                        <i data-lucide="minus" class="size-4"></i>
-                        Stock out
-                    </button>
+                    <!-- the buttons are still inside the form, so the div around them doesn't change how they submit -->
+                    <div class="tooltip" data-tip="Add the amount to the qty">
+                        <button class="btn btn-success" data-stock-type="in">
+                            <i data-lucide="plus" class="size-4"></i>
+                            Stock in
+                        </button>
+                    </div>
+                    <div class="tooltip" data-tip="Take the amount away from the qty">
+                        <button class="btn btn-warning" data-stock-type="out">
+                            <i data-lucide="minus" class="size-4"></i>
+                            Stock out
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>

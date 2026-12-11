@@ -504,16 +504,23 @@ export function renderProductsTable(products) {
                             <td>${product.formatPrice()}</td>
                             <td>${qty}</td>
                             <td>
+                                <!-- tooltip-left: the buttons are at the right edge, so the text opens to the left (stays inside the table) -->
                                 <div class="flex justify-end gap-1">
-                                    <button class="btn btn-ghost btn-sm btn-square js-stock-button" data-product-id="${id}" aria-label="Stock in or out ${name}">
-                                        <i data-lucide="arrow-up-down" class="size-4"></i>
-                                    </button>
-                                    <button class="btn btn-ghost btn-sm btn-square js-edit-button" data-product-id="${id}" aria-label="Edit ${name}">
-                                        <i data-lucide="pencil" class="size-4"></i>
-                                    </button>
-                                    <button class="btn btn-ghost btn-sm btn-square text-error js-delete-button" data-product-id="${id}" data-product-name="${name}" aria-label="Delete ${name}">
-                                        <i data-lucide="trash-2" class="size-4"></i>
-                                    </button>
+                                    <div class="tooltip tooltip-left" data-tip="Stock in / out: change the qty without the edit form">
+                                        <button class="btn btn-ghost btn-sm btn-square js-stock-button" data-product-id="${id}" aria-label="Stock in or out ${name}">
+                                            <i data-lucide="arrow-up-down" class="size-4"></i>
+                                        </button>
+                                    </div>
+                                    <div class="tooltip tooltip-left" data-tip="Edit this product">
+                                        <button class="btn btn-ghost btn-sm btn-square js-edit-button" data-product-id="${id}" aria-label="Edit ${name}">
+                                            <i data-lucide="pencil" class="size-4"></i>
+                                        </button>
+                                    </div>
+                                    <div class="tooltip tooltip-left" data-tip="Delete this product">
+                                        <button class="btn btn-ghost btn-sm btn-square text-error js-delete-button" data-product-id="${id}" data-product-name="${name}" aria-label="Delete ${name}">
+                                            <i data-lucide="trash-2" class="size-4"></i>
+                                        </button>
+                                    </div>
                                 </div>
                             </td>
                         </tr>`;

@@ -1,6 +1,7 @@
 import { renderIcons } from "./icons";
 
 const themeButton = document.querySelector(".js-theme-button");
+const themeTooltip = document.querySelector(".js-theme-tooltip");
 
 // ? matchMedia checks a CSS media query from JS: true when the computer / phone is set to dark mode
 const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -27,5 +28,7 @@ function renderTheme() {
 
   themeButton.innerHTML = `<i data-lucide="${iconName}" class="size-5"></i>`;
   themeButton.setAttribute("aria-label", label);
+  // the same words as a hover tooltip (data-tip on the wrapping div)
+  themeTooltip.dataset.tip = label;
   renderIcons();
 }
