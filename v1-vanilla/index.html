@@ -95,8 +95,11 @@
             <!-- Table (scrolls sideways on mobile) -->
             <!-- whitespace-nowrap = cells stay on one line, so on a small screen the table gets wider and scrolls instead of squishing -->
             <div class="overflow-x-auto">
-                <table class="table whitespace-nowrap">
-                    <thead>
+                <!-- table-zebra = daisyUI: every 2nd row gets a light grey background (bg-base-200), easier to follow a row with your eyes -->
+                <table class="table table-zebra whitespace-nowrap">
+                    <!-- header color: primary/10 = the primary color at 10% strength, a light tint that also works in dark mode -->
+                    <!-- text-base-content = full-strength text (daisyUI makes header text faded by default) -->
+                    <thead class="bg-primary/10 text-base-content">
                         <tr>
                             <!-- ticks / unticks every row on this page -->
                             <!-- the tooltip is on a div, not the <th>: .tooltip sets display: inline-block, which breaks a table cell -->

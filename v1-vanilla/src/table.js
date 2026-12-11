@@ -494,7 +494,8 @@ export function renderProductsTable(products) {
     const sku = escapeHTML(product.sku);
     const category = escapeHTML(product.category);
 
-    productsHTML += `<tr class="hover:bg-base-200">
+    // hover is base-300 (one step darker): table-zebra already paints every 2nd row base-200, so base-200 hover wouldn't show there
+    productsHTML += `<tr class="hover:bg-base-300">
                             <td>
                                 <input type="checkbox" class="checkbox checkbox-sm js-row-checkbox" data-product-id="${id}" aria-label="Select ${name}">
                             </td>
