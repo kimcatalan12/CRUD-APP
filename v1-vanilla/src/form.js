@@ -6,9 +6,42 @@ const productModal = document.querySelector(".js-product-modal");
 const productModalTitle = document.querySelector(".js-product-modal-title");
 const productForm = document.querySelector(".js-product-form");
 const qtyInput = document.querySelector(".js-qty-input");
+const skuInput = document.querySelector(".js-sku-input");
+const skuError = document.querySelector(".js-sku-error");
 
 // "" = adding a new product, an id = editing that product
 let productIdToEdit = "";
+
+// true when ANOTHER product already has this SKU
+// small letters, so "kb-001" and "KB-001" count as the same
+// the product being edited is skipped, so saving it with its own SKU is OK
+function isSkuTaken(sku) {
+  let isTaken = false;
+
+  productList.forEach((product) => {
+    if (product.id !== productIdToEdit && product.sku.toLowerCase() === sku.toLowerCase()) {
+      isTaken = true;
+    }
+  });
+
+  return isTaken;
+}
+
+// "" = hide the message, any other text = show it (same as renderStockError in stock.js)
+function renderSkuError(message) {
+  skuError.innerHTML = message;
+
+  if (message === "") {
+    skuError.classList.add("hidden");
+  } else {
+    skuError.classList.remove("hidden");
+  }
+}
+
+// typing a new SKU hides the old message
+skuInput.addEventListener("input", () => {
+  renderSkuError("");
+});
 
 export function renderCategoryOptions() {
   let optionsHTML = "";
@@ -42,6 +75,7 @@ document.querySelector(".js-add-button").addEventListener("click", () => {
   productIdToEdit = "";
   productModalTitle.innerHTML = "Add Item";
   productForm.reset();
+  renderSkuError("");
   // a new product must have at least 1 in stock
   qtyInput.min = "1";
   productModal.showModal();
@@ -65,12 +99,13 @@ export function openEditForm(productId) {
   productModalTitle.innerHTML = "Edit Item";
 
   document.querySelector(".js-name-input").value = matchingProduct.name;
-  document.querySelector(".js-sku-input").value = matchingProduct.sku;
+  skuInput.value = matchingProduct.sku;
   document.querySelector(".js-category-input").value = matchingProduct.category;
   document.querySelector(".js-price-input").value = matchingProduct.price;
   qtyInput.value = matchingProduct.qty;
   // editing can keep 0 (a product that sold out), only negative numbers are blocked
   qtyInput.min = "0";
+  renderSkuError("");
 
   productModal.showModal();
 }
@@ -80,11 +115,21 @@ productForm.addEventListener("submit", (event) => {
     return;
   }
 
+  const sku = skuInput.value.trim();
+
+  if (isSkuTaken(sku)) {
+    // preventDefault() stops method="dialog" from closing the modal, so the message can be read
+    event.preventDefault();
+    renderSkuError(`Another product already has SKU "${sku}".`);
+    skuInput.focus();
+    return;
+  }
+
   const savedProduct = new Product({
     // editing keeps the old id, adding makes a new one
     id: productIdToEdit || String(Date.now()),
     name: document.querySelector(".js-name-input").value.trim(),
-    sku: document.querySelector(".js-sku-input").value.trim(),
+    sku,
     category: document.querySelector(".js-category-input").value,
     price: document.querySelector(".js-price-input").value,
     qty: Number(qtyInput.value),

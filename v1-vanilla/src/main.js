@@ -5,6 +5,7 @@ import { renderFilteredTable, loadStateFromUrl } from "./table";
 import { renderIcons } from "./icons";
 import { renderCategoryOptions } from "./form";
 import "./export";
+import "./import";
 
 renderIcons();
 

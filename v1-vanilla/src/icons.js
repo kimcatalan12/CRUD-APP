@@ -18,6 +18,7 @@ import {
   Download,
   ArrowUpDown,
   Minus,
+  Upload,
 } from "lucide";
 
 // ? turns every <i data-lucide="..."> on the page into an <svg> icon
@@ -43,6 +44,7 @@ export function renderIcons() {
       Download,
       ArrowUpDown,
       Minus,
+      Upload,
     },
   });
 }

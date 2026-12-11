@@ -27,6 +27,13 @@
                         <i data-lucide="download" class="size-4"></i>
                         <span class="hidden sm:inline">Export CSV</span>
                     </button>
+                    <!-- the real file picker is hidden (it can't be styled), this button "clicks" it from import.js -->
+                    <button class="btn btn-ghost js-import-button" aria-label="Import from CSV">
+                        <i data-lucide="upload" class="size-4"></i>
+                        <span class="hidden sm:inline">Import CSV</span>
+                    </button>
+                    <!-- accept = the file window only shows .csv files -->
+                    <input type="file" accept=".csv" class="hidden js-import-input">
                     <button class="btn btn-primary js-add-button">
                         <i data-lucide="plus" class="size-4"></i>
                         Add Item
@@ -175,6 +182,8 @@
 
                     <label class="label" for="sku">SKU</label>
                     <input id="sku" name="sku" type="text" class="input w-full js-sku-input" required>
+                    <!-- shown by renderSkuError() in form.js when another product already has this SKU -->
+                    <p class="hidden text-error js-sku-error"></p>
 
                     <label class="label" for="category">Category</label>
                     <select id="category" name="category" class="select w-full js-category-input" required>
@@ -235,6 +244,22 @@
                         Stock out
                     </button>
                 </div>
+            </form>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
+
+    <!-- Import result: how many were added, and which rows were skipped and why -->
+    <dialog class="modal js-import-modal">
+        <div class="modal-box max-w-md">
+            <h2 class="text-lg font-bold">Import CSV</h2>
+            <!-- filled by renderImportResult() in import.js -->
+            <p class="py-2 js-import-summary"></p>
+            <ul class="list-disc space-y-1 pl-5 text-sm text-error js-import-skipped-list"></ul>
+            <form method="dialog" class="modal-action">
+                <button class="btn btn-primary">OK</button>
             </form>
         </div>
         <form method="dialog" class="modal-backdrop">
