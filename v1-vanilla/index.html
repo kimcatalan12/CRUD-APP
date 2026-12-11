@@ -319,10 +319,28 @@
 
     <!-- Delete modal: same one for one product and for the checked ones -->
     <dialog class="modal js-delete-modal">
-        <div class="modal-box max-w-sm">
+        <!-- max-w-md (was sm): a bit wider so the list of products fits -->
+        <div class="modal-box max-w-md">
             <!-- filled by JS: "Keyboard" (with quotes) or 3 products -->
             <h2 class="text-lg font-bold">Delete <span class="js-delete-name"></span>?</h2>
-            <p class="py-2 opacity-70">This cannot be undone.</p>
+            <p class="py-2 opacity-70">This cannot be undone. Check the list before deleting:</p>
+
+            <!-- the products that will be deleted, filled by renderDeleteList() in table.js -->
+            <!-- max-h-60 + overflow-auto = a long list (ex: 20 checked) scrolls inside this box, the buttons stay on screen -->
+            <div class="max-h-60 overflow-auto rounded-box border border-base-300">
+                <!-- table-xs = daisyUI's smallest table: compact rows for a list inside a modal -->
+                <table class="table table-xs">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>SKU</th>
+                            <th>Category</th>
+                            <th class="text-right">Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody class="js-delete-list"></tbody>
+                </table>
+            </div>
             <form method="dialog" class="modal-action">
                 <button class="btn">Cancel</button>
                 <button class="btn btn-error js-confirm-delete-button">Delete</button>

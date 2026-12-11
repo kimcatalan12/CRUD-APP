@@ -29,7 +29,28 @@ function openDeleteModal(productIds, deleteName) {
   productIdsToDelete = productIds;
   deleteNameToShow = deleteName;
   document.querySelector(".js-delete-name").innerHTML = escapeHTML(deleteName);
+  renderDeleteList(productIds);
   deleteModal.showModal();
+}
+
+// shows a row for each product that will be deleted, so the user can check before clicking Delete
+function renderDeleteList(productIds) {
+  // filter() keeps the products whose id is in productIds (same order as productList)
+  const productsToDelete = productList.filter((product) => productIds.includes(product.id));
+
+  let deleteListHTML = "";
+
+  productsToDelete.forEach((product) => {
+    // escapeHTML: name, sku and category are typed or imported by people
+    deleteListHTML += `<tr>
+                         <td class="font-medium">${escapeHTML(product.name)}</td>
+                         <td>${escapeHTML(product.sku)}</td>
+                         <td>${escapeHTML(product.category)}</td>
+                         <td class="text-right">${product.qty}</td>
+                       </tr>`;
+  });
+
+  document.querySelector(".js-delete-list").innerHTML = deleteListHTML;
 }
 
 // only takes the product out of productList, no save / render here
