@@ -92,15 +92,17 @@
                     </div>
             </div>
 
-            <!-- Table (scrolls sideways on mobile) -->
+            <!-- Table (scrolls sideways on mobile, and up/down inside this box when there are many rows) -->
             <!-- whitespace-nowrap = cells stay on one line, so on a small screen the table gets wider and scrolls instead of squishing -->
-            <div class="overflow-x-auto">
+            <!-- max-h-[70vh] = at most 70% of the screen height, so this box (not the page) scrolls and the header can stick to its top -->
+            <div class="max-h-[70vh] overflow-auto">
                 <!-- table-zebra = daisyUI: every 2nd row gets a light grey background (bg-base-200), easier to follow a row with your eyes -->
-                <table class="table table-zebra whitespace-nowrap">
-                    <!-- header color: primary/10 = the primary color at 10% strength, a light tint that also works in dark mode -->
+                <!-- table-pin-rows = daisyUI: the header row is sticky, it stays at the top while the rows scroll under it -->
+                <table class="table table-zebra table-pin-rows whitespace-nowrap">
                     <!-- text-base-content = full-strength text (daisyUI makes header text faded by default) -->
-                    <thead class="bg-primary/10 text-base-content">
-                        <tr>
+                    <thead class="text-base-content">
+                        <!-- bg-table-header = our own solid tint from input.css: the color goes on the <tr>, because table-pin-rows paints the <tr> white -->
+                        <tr class="bg-table-header">
                             <!-- ticks / unticks every row on this page -->
                             <!-- the tooltip is on a div, not the <th>: .tooltip sets display: inline-block, which breaks a table cell -->
                             <!-- tooltip-right: there's no room on the left of the first column -->

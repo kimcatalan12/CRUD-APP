@@ -1,2 +1,9 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+/* table header color that is NOT see-through */
+/* bg-primary/10 is 90% transparent, so a sticky header would show the rows scrolling under it */
+/* color-mix = 10% primary + 90% base-100 mixed into one solid color (still switches with dark mode) */
+@utility bg-table-header {
+  background-color: color-mix(in oklab, var(--color-primary) 10%, var(--color-base-100));
+}
