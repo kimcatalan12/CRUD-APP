@@ -1,0 +1,7 @@
+{
+  // open .css files in "Tailwind CSS" mode (from the Tailwind CSS IntelliSense extension)
+  // so @plugin, @utility and @theme are understood, instead of "Unknown at rule" warnings
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}
