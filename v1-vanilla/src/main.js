@@ -14,7 +14,7 @@ export class Product {
   category;
   price;
   qty;
-  // when it was last added / edited / stocked in or out (Date.now()), newest shows first
+  // last added / edited / stocked (Date.now()), newest shows first
   updatedAt;
 
   constructor({ id, sku, name, category, price, qty, updatedAt }) {
@@ -24,7 +24,7 @@ export class Product {
     this.category = category;
     this.price = Number(price);
     this.qty = qty;
-    // old saved products don't have it yet → 0 = they stay below anything changed from now on
+    // old saved products don't have it → 0, they stay below newer changes
     this.updatedAt = updatedAt ?? 0;
   }
 
@@ -38,5 +38,4 @@ export const productList = products.map((productDetails) => new Product(productD
 renderCategoryOptions();
 // after the category options exist, before the first render
 loadStateFromUrl();
-// goes through the filters, sort and rows per page, not just the raw list
 renderFilteredTable();

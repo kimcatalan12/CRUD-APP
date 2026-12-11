@@ -1,15 +1,10 @@
 @import "tailwindcss";
-/* themes: light --default = always light, even when the computer is in dark mode */
-/* dark is still built, so the web app this goes into can turn it on with <html data-theme="dark"> */
-/* (without this, daisyUI follows the computer's dark mode by itself: --prefersdark) */
+/* always light (ignores the computer's dark mode); the host app can still use <html data-theme="dark"> */
 @plugin "daisyui" {
   themes: light --default, dark;
 }
 
-/* no tooltips on touch screens (phones, tablets) */
-/* (hover: none) = the device can't hover, so a tapped tooltip would stay stuck on screen */
-/* display: none also stops a hidden tooltip near the edge from making the page scroll sideways */
-/* the helper text in the modals still explains everything there */
+/* no tooltips on touch screens: they get stuck after a tap and can push the page sideways */
 @media (hover: none) {
   .tooltip::before,
   .tooltip::after {
@@ -17,9 +12,7 @@
   }
 }
 
-/* table header color that is NOT see-through */
-/* bg-primary/10 is 90% transparent, so a sticky header would show the rows scrolling under it */
-/* color-mix = 10% primary + 90% base-100 mixed into one solid color (still switches with dark mode) */
+/* solid (not see-through) header tint, so rows don't show through the sticky header */
 @utility bg-table-header {
   background-color: color-mix(in oklab, var(--color-primary) 10%, var(--color-base-100));
 }

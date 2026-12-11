@@ -22,7 +22,6 @@ import {
   CircleX,
 } from "lucide";
 
-// ? turns every <i data-lucide="..."> on the page into an <svg> icon
 // * call again after rendering new HTML (ex: table rows)
 export function renderIcons() {
   createIcons({

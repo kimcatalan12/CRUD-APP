@@ -13,21 +13,13 @@
     <main class="mx-auto max-w-5xl p-4 sm:p-8">
         <section class="card bg-base-100 shadow-sm">
 
-            <!-- Header: title + Add Item button -->
-            <!-- flex-wrap = on a phone the buttons move to a 2nd line instead of going past the edge -->
-            <!-- gap-x-4 gap-y-3 = space between title and buttons side by side (x), and between the 2 lines when wrapped (y) -->
+            <!-- Header -->
             <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-base-300 p-4">
-                <!-- text-lg on phones, text-xl from sm (640px) up -->
                 <h1 class="flex items-center gap-2 text-lg font-bold sm:text-xl">
                     <i data-lucide="package" class="size-6 text-primary"></i>
                     Product Manager
                 </h1>
-                <!-- ml-auto = when wrapped to the 2nd line, the buttons still sit on the right -->
                 <div class="ml-auto flex items-center gap-2">
-                    <!-- tooltip = daisyUI: data-tip is the text shown on hover (or when the button is focused with Tab) -->
-                    <!-- tooltip-bottom = show it under the button, so it doesn't go off the top of the screen -->
-                    <!-- phones: small buttons (btn-sm) with short labels "Export" / "Import", so all 3 fit on the 2nd line -->
-                    <!-- from sm (640px) up: normal size (sm:btn-md) and the full label, " CSV" is added -->
                     <div class="tooltip tooltip-bottom"
                         data-tip="Download the products you see (search and filters included) as a CSV file">
                         <button class="btn btn-ghost btn-sm sm:btn-md js-export-button" aria-label="Export to CSV">
@@ -35,7 +27,7 @@
                             Export<span class="hidden sm:inline">&nbsp;CSV</span>
                         </button>
                     </div>
-                    <!-- the real file picker is hidden (it can't be styled), this button "clicks" it from import.js -->
+                    <!-- the file input can't be styled, so it's hidden and this button clicks it (import.js) -->
                     <div class="tooltip tooltip-bottom"
                         data-tip="Add products from a CSV file (Name, SKU, Category, Price, Qty). Rows with a SKU that already exists are skipped">
                         <button class="btn btn-ghost btn-sm sm:btn-md js-import-button" aria-label="Import from CSV">
@@ -43,7 +35,6 @@
                             Import<span class="hidden sm:inline">&nbsp;CSV</span>
                         </button>
                     </div>
-                    <!-- accept = the file window only shows .csv files -->
                     <input type="file" accept=".csv" class="hidden js-import-input">
                     <div class="tooltip tooltip-bottom" data-tip="Add a new product">
                         <button class="btn btn-primary btn-sm sm:btn-md js-add-button">
@@ -54,19 +45,18 @@
                 </div>
             </header>
 
-            <!-- Toolbar: search, category filter, low stock, reset -->
-            <!-- stacked on phones and small tablets, one row from md (768px) up: 4 controls don't fit in one row at sm -->
+            <!-- Toolbar -->
             <div class="flex flex-col gap-3 border-b border-base-300 p-4 md:flex-row">
                 <label class="input w-full md:flex-1">
                     <i data-lucide="search" class="size-4 opacity-50"></i>
-                    <input type="search" class="js-search-input" placeholder="Search name or number...">
+                    <input type="search" class="js-search-input" placeholder="Search name or number..."
+                        aria-label="Search by name or number">
                 </label>
                 <select class="select w-full md:w-48 js-category-filter" aria-label="Filter by category">
                     <option value="">All categories</option>
                 </select>
-                <!-- Low stock + Reset share one row: on phones toggle left / Reset right, from md up they sit next to the dropdown -->
                 <div class="flex items-center justify-between gap-3">
-                    <!-- "5" here must match lowStockLimit in table.js -->
+                    <!-- "5" must match lowStockLimit in table.js -->
                     <div class="tooltip tooltip-bottom" data-tip="Show only products with 5 or less left, so you know what to restock">
                         <label class="label cursor-pointer gap-2 whitespace-nowrap">
                             <input type="checkbox" class="toggle toggle-sm toggle-warning js-low-stock-filter">
@@ -82,7 +72,7 @@
                 </div>
             </div>
 
-            <!-- Bulk delete bar: hidden until at least one row is checked, shown by renderBulkDeleteBar() in table.js -->
+            <!-- Bulk delete bar -->
             <div class="hidden items-center justify-between gap-3 border-b border-base-300 bg-base-200 px-4 py-2 js-bulk-delete-bar">
                 <p class="text-sm font-medium js-selected-count">0 selected</p>
                 <div class="tooltip tooltip-left" data-tip="Delete every checked product on this page">
@@ -93,27 +83,19 @@
                 </div>
             </div>
 
-            <!-- Table (scrolls sideways on mobile, and up/down inside this box when there are many rows) -->
-            <!-- whitespace-nowrap = cells stay on one line, so on a small screen the table gets wider and scrolls instead of squishing -->
-            <!-- max-h-[70vh] = at most 70% of the screen height, so this box (not the page) scrolls and the header can stick to its top -->
-            <div class="max-h-[70vh] overflow-auto">
-                <!-- table-zebra = daisyUI: every 2nd row gets a light grey background (bg-base-200), easier to follow a row with your eyes -->
-                <!-- table-pin-rows = daisyUI: the header row is sticky, it stays at the top while the rows scroll under it -->
+            <!-- Table -->
+            <div class="max-h-[70vh] overflow-auto" tabindex="0" role="region" aria-label="Products table">
                 <table class="table table-zebra table-pin-rows whitespace-nowrap">
-                    <!-- text-base-content = full-strength text (daisyUI makes header text faded by default) -->
                     <thead class="text-base-content">
-                        <!-- bg-table-header = our own solid tint from input.css: the color goes on the <tr>, because table-pin-rows paints the <tr> white -->
+                        <!-- color on the <tr>: table-pin-rows paints the <tr> white -->
                         <tr class="bg-table-header">
-                            <!-- ticks / unticks every row on this page -->
-                            <!-- the tooltip is on a div, not the <th>: .tooltip sets display: inline-block, which breaks a table cell -->
-                            <!-- tooltip-right: there's no room on the left of the first column -->
+                            <!-- tooltips go on a div, not the <th>: .tooltip sets display: inline-block, which breaks a table cell -->
                             <th>
                                 <div class="tooltip tooltip-right" data-tip="Check every product on this page">
                                     <input type="checkbox" class="checkbox checkbox-sm js-select-all-checkbox"
                                         aria-label="Select all products on this page">
                                 </div>
                             </th>
-                            <!-- 2nd column (not last), so on a phone the buttons are on screen without scrolling sideways -->
                             <th>Actions</th>
                             <th>
                                 <div class="tooltip tooltip-bottom" data-tip="Click to sort A → Z, click again for Z → A">
@@ -161,11 +143,10 @@
                 </div>
             </div>
 
-            <!-- Footer: rows per page, showing text, pagination -->
+            <!-- Footer -->
             <footer
                 class="flex flex-col items-center justify-between gap-3 border-t border-base-300 p-4 text-sm sm:flex-row">
-                <!-- Rows + Showing share one row on phones: Rows left / Showing right -->
-                <!-- sm:contents = from sm up this div "disappears", so Rows, Showing and the page buttons spread out like before -->
+                <!-- sm:contents = from sm up this div "disappears", its children join the footer row -->
                 <div class="flex w-full items-center justify-between gap-3 sm:contents">
                     <div class="tooltip tooltip-top" data-tip="How many products to show on each page">
                         <label class="flex items-center gap-2">
@@ -178,27 +159,23 @@
                         </label>
                     </div>
 
-                    <!-- filled by renderShowingText() in table.js -->
-                    <p class="opacity-70 js-showing-text"></p>
+                    <p class="opacity-70 js-showing-text" aria-live="polite"></p>
                 </div>
 
-                <!-- Prev / page numbers / Next are made by renderPagination() in table.js -->
-                <div class="join js-pagination"></div>
+                <nav class="join js-pagination" aria-label="Pagination"></nav>
             </footer>
 
         </section>
     </main>
 
-    <!-- Success message (hidden until a product is saved) -->
-    <!-- z-50 = above the sticky table header and the modals' dark background -->
-    <!-- the message, color and icon are filled by renderToast() in toast.js -->
+    <!-- Toast -->
     <div class="toast toast-top toast-center z-50 hidden js-toast"></div>
 
-    <!-- Add / Edit modal (same form for both) -->
-    <dialog class="modal js-product-modal">
+    <!-- Add / Edit modal -->
+    <dialog class="modal js-product-modal" aria-labelledby="product-modal-title">
         <div class="modal-box max-w-md">
             <div class="mb-2 flex items-center justify-between">
-                <h2 class="text-lg font-bold js-product-modal-title">Add Item</h2>
+                <h2 id="product-modal-title" class="text-lg font-bold js-product-modal-title">Add Item</h2>
                 <!-- own form so Enter in an input doesn't "click" this close button -->
                 <form method="dialog">
                     <button class="btn btn-ghost btn-sm btn-circle" aria-label="Close">
@@ -207,19 +184,17 @@
                 </form>
             </div>
 
-            <!-- method="dialog" = the buttons close the modal without reloading the page -->
             <form method="dialog" class="js-product-form">
                 <fieldset class="fieldset">
                     <label class="label" for="name">Name</label>
                     <input id="name" name="name" type="text" class="input w-full js-name-input" required>
 
                     <label class="label" for="sku">SKU</label>
-                    <input id="sku" name="sku" type="text" class="input w-full js-sku-input" required>
-                    <!-- class="label" under an input = daisyUI's small helper text -->
-                    <!-- whitespace-normal: daisyUI's .label is nowrap (one line), so long text went past the right edge on phones -->
-                    <p class="label whitespace-normal">Your own product code, ex: KB-001. Each product needs a different one.</p>
-                    <!-- shown by renderSkuError() in form.js when another product already has this SKU -->
-                    <p class="hidden text-error js-sku-error"></p>
+                    <input id="sku" name="sku" type="text" class="input w-full js-sku-input" required
+                        aria-describedby="sku-help sku-error">
+                    <!-- whitespace-normal: daisyUI's .label is nowrap, long helper text would overflow on phones -->
+                    <p id="sku-help" class="label whitespace-normal">Your own product code, ex: KB-001. Each product needs a different one.</p>
+                    <p id="sku-error" class="hidden text-error js-sku-error" role="alert"></p>
 
                     <label class="label" for="category">Category</label>
                     <select id="category" name="category" class="select w-full js-category-input" required>
@@ -228,59 +203,53 @@
                     <label class="label" for="price">Price</label>
                     <label class="input w-full">
                         <span class="opacity-50">₱</span>
-                        <!-- min="0.01" = the smallest price is ₱0.01, so 0 is blocked (add and edit) -->
-                        <input id="price" name="price" type="number" class="js-price-input" min="0.01" step="0.01"
+                        <input id="price" name="price" type="number" class="js-price-input" min="0.01" step="0.01" aria-describedby="price-help"
                             placeholder="0.00" required>
                     </label>
-                    <p class="label whitespace-normal">Selling price for 1 piece. At least ₱0.01.</p>
+                    <p id="price-help" class="label whitespace-normal">Selling price for 1 piece. At least ₱0.01.</p>
 
                     <label class="label" for="qty">Quantity</label>
-                    <!-- min is changed by form.js: 1 when adding, 0 when editing (stock-out can make qty 0) -->
-                    <input id="qty" name="qty" type="number" class="input w-full js-qty-input" min="1" step="1"
+                    <!-- min is changed by form.js: 1 when adding, 0 when editing -->
+                    <input id="qty" name="qty" type="number" class="input w-full js-qty-input" min="1" step="1" aria-describedby="qty-help"
                         placeholder="0" required>
-                    <p class="label whitespace-normal">How many you have now. A new product needs at least 1.</p>
+                    <p id="qty-help" class="label whitespace-normal">How many you have now. A new product needs at least 1.</p>
                 </fieldset>
 
                 <div class="modal-action">
-                    <!-- type="button" = not a submit button, so Enter in an input clicks Save instead -->
+                    <!-- type="button": not a submit button, so Enter clicks Save -->
                     <button type="button" class="btn js-cancel-button">Cancel</button>
                     <button class="btn btn-primary js-save-button">Save</button>
                 </div>
             </form>
         </div>
-        <!-- click outside the box to close -->
         <form method="dialog" class="modal-backdrop">
             <button>close</button>
         </form>
     </dialog>
 
-    <!-- Stock modal: add or take out qty without opening the whole edit form -->
-    <dialog class="modal js-stock-modal">
+    <!-- Stock modal -->
+    <dialog class="modal js-stock-modal" aria-labelledby="stock-modal-title">
         <div class="modal-box max-w-sm">
-            <h2 class="text-lg font-bold">Stock: <span class="js-stock-name"></span></h2>
+            <h2 id="stock-modal-title" class="text-lg font-bold">Stock: <span class="js-stock-name"></span></h2>
             <p class="text-sm opacity-70">In stock now: <span class="font-medium js-stock-current-qty"></span></p>
-            <!-- explains the 2 buttons before they're used -->
             <ul class="mt-3 space-y-1 rounded-box bg-base-200 p-3 text-sm">
                 <li><span class="font-medium text-success">Stock in</span> = new items arrived (a delivery), qty goes up</li>
                 <li><span class="font-medium text-warning">Stock out</span> = items sold or used, qty goes down</li>
             </ul>
 
-            <!-- min="1" step="1" required = the browser itself blocks empty, 0, -5 and 2.5 -->
             <form method="dialog" class="js-stock-form">
                 <fieldset class="fieldset">
                     <label class="label" for="stock-amount">Amount</label>
                     <input id="stock-amount" type="number" class="input w-full js-stock-amount-input" min="1" step="1"
+                        aria-describedby="stock-amount-help stock-error"
                         placeholder="0" required>
-                    <p class="label whitespace-normal">How many pieces came in or went out (whole number, 1 or more).</p>
-                    <!-- shown by renderStockError() in stock.js, ex: taking out more than there is -->
-                    <p class="hidden text-error js-stock-error"></p>
+                    <p id="stock-amount-help" class="label whitespace-normal">How many pieces came in or went out (whole number, 1 or more).</p>
+                    <p id="stock-error" class="hidden text-error js-stock-error" role="alert"></p>
                 </fieldset>
 
-                <!-- flex-wrap = on a phone the 3 buttons don't fit in one row, so they go to a 2nd line instead of past the box -->
                 <div class="modal-action flex-wrap">
                     <button type="button" class="btn js-stock-cancel-button">Cancel</button>
-                    <!-- Stock in comes first, so the Enter key = Stock in (the first submit button in a form) -->
-                    <!-- the buttons are still inside the form, so the div around them doesn't change how they submit -->
+                    <!-- Stock in comes first, so Enter = Stock in (the first submit button) -->
                     <div class="tooltip" data-tip="Add the amount to the qty">
                         <button class="btn btn-success" data-stock-type="in">
                             <i data-lucide="plus" class="size-4"></i>
@@ -301,11 +270,10 @@
         </form>
     </dialog>
 
-    <!-- Import result: how many were added, and which rows were skipped and why -->
-    <dialog class="modal js-import-modal">
+    <!-- Import result modal -->
+    <dialog class="modal js-import-modal" aria-labelledby="import-modal-title">
         <div class="modal-box max-w-md">
-            <h2 class="text-lg font-bold">Import CSV</h2>
-            <!-- filled by renderImportResult() in import.js -->
+            <h2 id="import-modal-title" class="text-lg font-bold">Import CSV</h2>
             <p class="py-2 js-import-summary"></p>
             <ul class="list-disc space-y-1 pl-5 text-sm text-error js-import-skipped-list"></ul>
             <form method="dialog" class="modal-action">
@@ -317,18 +285,13 @@
         </form>
     </dialog>
 
-    <!-- Delete modal: same one for one product and for the checked ones -->
-    <dialog class="modal js-delete-modal">
-        <!-- max-w-md (was sm): a bit wider so the list of products fits -->
+    <!-- Delete modal (one product or the checked ones) -->
+    <dialog class="modal js-delete-modal" aria-labelledby="delete-modal-title">
         <div class="modal-box max-w-md">
-            <!-- filled by JS: "Keyboard" (with quotes) or 3 products -->
-            <h2 class="text-lg font-bold">Delete <span class="js-delete-name"></span>?</h2>
+            <h2 id="delete-modal-title" class="text-lg font-bold">Delete <span class="js-delete-name"></span>?</h2>
             <p class="py-2 opacity-70">This cannot be undone. Check the list before deleting:</p>
 
-            <!-- the products that will be deleted, filled by renderDeleteList() in table.js -->
-            <!-- max-h-60 + overflow-auto = a long list (ex: 20 checked) scrolls inside this box, the buttons stay on screen -->
             <div class="max-h-60 overflow-auto rounded-box border border-base-300">
-                <!-- table-xs = daisyUI's smallest table: compact rows for a list inside a modal -->
                 <table class="table table-xs">
                     <thead>
                         <tr>
