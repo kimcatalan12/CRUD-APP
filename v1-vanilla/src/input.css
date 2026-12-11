@@ -1,5 +1,10 @@
 @import "tailwindcss";
-@plugin "daisyui";
+/* themes: light --default = always light, even when the computer is in dark mode */
+/* dark is still built, so the web app this goes into can turn it on with <html data-theme="dark"> */
+/* (without this, daisyUI follows the computer's dark mode by itself: --prefersdark) */
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
 
 /* table header color that is NOT see-through */
 /* bg-primary/10 is 90% transparent, so a sticky header would show the rows scrolling under it */

@@ -1,5 +1,3 @@
-// first, so the colors switch before anything else is drawn
-import "./theme";
 import { products } from "./storage";
 import { renderFilteredTable, loadStateFromUrl } from "./table";
 import { renderIcons } from "./icons";
